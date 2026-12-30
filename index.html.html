@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E.H.C — Elite Hunting Company | Terminal Classificado</title>
+    <!-- Tailwind CSS para layout responsivo e utilitários -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Design Tokens e Estética Militar/Industrial */
+        :root {
+            --bg-primary: #121212;
+            --bg-secondary: #1a1a1a;
+            --bg-card: #1f1f1f;
+            --accent-yellow: #ffcc00;
+            --accent-red: #ff3333;
+            --metal-dark: #2c2c2c;
+            --metal-border: #3a3a3a;
+            --text-main: #e5e5e5;
+            --text-muted: #9ca3af;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-mono-tech {
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Faixas de perigo diagonais sutis */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0, 0, 0, 0.85),
+                rgba(0, 0, 0, 0.85) 12px,
+                rgba(255, 204, 0, 0.85) 12px,
+                rgba(255, 204, 0, 0.85) 24px
+            );
+        }
+
+        .hazard-stripe-subtle {
+            background: repeating-linear-gradient(
+                -45deg,
+                #181818,
+                #181818 10px,
+                #222222 10px,
+                #222222 20px
+            );
+        }
+
+        /* Efeito de linhas de monitor CRT sutil */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0) 50%,
+                rgba(0, 0, 0, 0.14) 50%,
+                rgba(0, 0, 0, 0.14)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* Animações suaves */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel {
+            animation: fadeIn 0.28s ease-out forwards;
+        }
+
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        /* Barra de rolagem estilizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141414;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3a3a3a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ffcc00;
+        }
+
+        .accordion-content {
+            transition: max-height 0.3s ease, opacity 0.3s ease;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-yellow-400 selection:text-black">
+
+    <!-- ==================== TELA DE ACESSO / TERMINAL DE LOGIN ==================== -->
+    <div id="access-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0d0d0d] p-4 transition-opacity duration-500">
+        <div class="scanlines fixed inset-0"></div>
+        <div class="hazard-stripe fixed top-0 left-0 right-0 h-2.5"></div>
+        <div class="hazard-stripe fixed bottom-0 left-0 right-0 h-2.5"></div>
+
+        <div class="relative z-10 w-full max-w-xl bg-[#161616] border border-[#3a3a3a] rounded-xl shadow-2xl overflow-hidden">
+            <div class="bg-[#222] border-b border-[#3a3a3a] px-5 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2 font-mono-tech text-xs text-yellow-400">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 pulse-dot inline-block"></span>
+                    <span>CONEXÃO CRIPTOGRAFADA // NÍVEL -5</span>
+                </div>
+                <span class="font-mono-tech text-[11px] text-gray-400">EHC-SYS-V4.2</span>
+            </div>
+
+            <div class="p-6 sm:p-8 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border-2 border-yellow-400/70 bg-yellow-400/10 mb-5">
+                    <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl font-black tracking-wider text-yellow-400 uppercase mb-1">
+                    E.H.C
+                </h1>
+                <p class="font-mono-tech text-xs sm:text-sm tracking-[0.25em] text-gray-300 uppercase mb-4">
+                    Elite Hunting Company
+                </p>
+                <p class="italic text-gray-400 text-sm mb-6 border-y border-[#2d2d2d] py-3">
+                    “Caça, captura e venda de híbridos. Discrição é a nossa marca.”
+                </p>
+
+                <div class="bg-[#111] border border-[#2f2f2f] rounded-lg p-3.5 mb-6 text-left font-mono-tech text-xs text-gray-400 space-y-1">
+                    <p><span class="text-yellow-400">[AVISO]</span> Acesso restrito a pessoal autorizado do Conselho, Alto Comando e Oficiais.</p>
+                    <p><span class="text-red-400">[ALERTA]</span> Qualquer tentativa de vazamento resultará em reclassificação imediata para o Nível -5.</p>
+                </div>
+
+                <button id="btn-enter" class="w-full sm:w-auto px-8 py-3.5 bg-yellow-400 hover:bg-yellow-300 active:scale-[0.98] text-black font-black font-mono-tech text-xs sm:text-sm tracking-widest uppercase rounded-lg shadow-[0_0_20px_rgba(255,204,0,0.25)] transition cursor-pointer">
+                    ACESSAR SISTEMA — NÍVEL CLASSIFICADO
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERFACE PRINCIPAL ==================== -->
+    <div id="main-app" class="hidden flex-col min-h-screen">
+        <!-- Faixa superior de alerta -->
+        <div class="hazard-stripe h-1.5 w-full sticky top-0 z-40"></div>
+
+        <!-- Cabeçalho Fixo -->
+        <header class="sticky top-1.5 z-30 bg-[#141414]/95 backdrop-blur-md border-b border-[#333] shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+                    <!-- Identidade -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-yellow-400 text-black font-black flex items-center justify-center text-sm shadow">
+                                EHC
+                            </div>
+                            <div>
+                                <h1 class="text-sm sm:text-base font-extrabold tracking-wide text-white leading-tight">
+                                    ELITE HUNTING COMPANY
+                                </h1>
+                                <p class="font-mono-tech text-[10px] sm:text-[11px] text-yellow-400 tracking-widest uppercase">
+                                    DOSSIÊ CORPORATIVO // CLASSIFICADO
+                                </p>
+                            </div>
+                        </div>
+                        <button id="btn-lock" title="Bloquear Terminal" class="lg:hidden px-3 py-1.5 rounded-lg border border-[#3a3a3a] bg-[#222] text-gray-300 hover:text-yellow-400 text-xs font-mono-tech">
+                            BLOQUEAR
+                        </button>
+                    </div>
+
+                    <!-- Busca em tempo real + Bloquear -->
+                    <div class="flex items-center gap-2 w-full lg:w-auto">
+                        <div class="relative flex-1 lg:w-72">
+                            <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+                            </svg>
+                            <input
+                                id="global-search"
+                                type="text"
+                                placeholder="Buscar cargo, divisão, agente ou etiqueta..."
+                                class="w-full bg-[#1e1e1e] border border-[#3a3a3a] focus:border-yellow-400 rounded-lg pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-gray-500 outline-none transition"
+                            />
+                        </div>
+                        <button id="btn-lock-desktop" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#3a3a3a] bg-[#1e1e1e] hover:border-red-500/70 hover:text-red-400 text-gray-300 text-xs font-mono-tech transition cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            SAIR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Navegação por Abas -->
+                <nav class="flex gap-1.5 mt-3 overflow-x-auto pb-1 no-scrollbar" aria-label="Seções do Terminal">
+                    <button data-tab="hierarquia" class="nav-tab active-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono-tech uppercase tracking-wider font-bold transition cursor-pointer bg-yellow-400 text-black">
+                        1. Hierarquia & Estrutura
+                    </button>
+                    <button data-tab="divisoes" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono-tech uppercase tracking-wider font-bold transition cursor-pointer bg-[#222] text-gray-300 hover:bg-[#2c2c2c]">
+                        2. Divisões (8)
+                    </button>
+                    <button data-tab="complexo" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono-tech uppercase tracking-wider font-bold transition cursor-pointer bg-[#222] text-gray-300 hover:bg-[#2c2c2c]">
+                        3. Complexo Subterrâneo
+                    </button>
+                    <button data-tab="agentes" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono-tech uppercase tracking-wider font-bold transition cursor-pointer bg-[#222] text-gray-300 hover:bg-[#2c2c2c]">
+                        4. Agentes & Classes
+                    </button>
+                    <button data-tab="etiquetas" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-mono-tech uppercase tracking-wider font-bold transition cursor-pointer bg-[#222] text-gray-300 hover:bg-[#2c2c2c]">
+                        5. Etiquetas D.P.D. (Classe C)
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Conteúdo Dinâmico -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+            <!-- ========== ABA 1: HIERARQUIA & ESTRUTURA ========== -->
+            <section id="tab-hierarquia" class="tab-panel space-y-6">
+                <!-- Banner Visão Geral -->
+                <div class="bg-[#1a1a1a] border border-[#333] border-l-4 border-l-yellow-400 rounded-xl p-5 sm:p-6 shadow-lg">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="font-mono-tech text-xs text-yellow-400 tracking-widest uppercase">
+                            // VISÃO GERAL DA CORPORAÇÃO
+                        </span>
+                        <span class="font-mono-tech text-[11px] px-2.5 py-0.5 rounded bg-yellow-400/10 text-yellow-400 border border-yellow-400/30">
+                            STATUS: OPERACIONAL
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white mb-2">
+                        E.H.C — Elite Hunting Company
+                    </h2>
+                    <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-3">
+                        A E.H.C é uma <strong class="text-white">empresa de caça ilegal</strong> especializada na captura, modificação e venda de híbridos (Nagas, Kemonomimis, Kitsunes, centauros, lobisomens, etc.). Operando em um <strong class="text-white">complexo subterrâneo colossal</strong> com tecnologia de ponta, dividido em níveis, a corporação mantém uma estrutura militarizada rígida para garantir eficiência e controle absoluto.
+                    </p>
+                    <p class="font-mono-tech text-xs text-yellow-400/90 italic">
+                        “Caça, captura e venda de híbridos. Discrição é a nossa marca.”
+                    </p>
+                </div>
+
+                <!-- Cadeia de Comando (Accordions) -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2">
+                            <span class="w-2 h-5 bg-yellow-400 rounded-sm inline-block"></span>
+                            Cadeia de Comando (Patentes)
+                        </h3>
+                        <button id="toggle-all-accordions" class="font-mono-tech text-xs text-yellow-400 hover:underline cursor-pointer">
+                            Expandir / Recolher Todos
+                        </button>
+                    </div>
+                    <div id="hierarchy-container" class="space-y-3"></div>
+                </div>
+
+                <!-- Destaque Especial: Cientista-Médico -->
+                <div class="searchable-item bg-[#1a1a1a] border border-yellow-400/50 rounded-xl overflow-hidden shadow-xl">
+                    <div class="hazard-stripe h-1.5"></div>
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-[#333]">
+                            <div>
+                                <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded bg-yellow-400 text-black font-bold uppercase tracking-wider">
+                                    Cargo Especial // Sem Patente Militar
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-black text-white mt-2">
+                                    Cientista-Médico
+                                </h3>
+                                <p class="font-mono-tech text-xs text-gray-400">
+                                    Classificação Interna: <span class="text-yellow-400">D.P.D. / D.M.M. — Setor de Bioengenharia e Terapia Experimental</span>
+                                </p>
+                            </div>
+                            <div class="bg-[#121212] border border-[#3a3a3a] rounded-lg px-4 py-2.5 text-left sm:text-right font-mono-tech text-xs">
+                                <div class="text-gray-400">Responde diretamente a:</div>
+                                <div class="text-white font-bold">Vivisect (Diretor de Pesquisas)</div>
+                                <div class="text-red-400 text-[11px]">Casos extremos: O Produtor</div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                            Atua como a ponte entre o campo de batalha e o Nível -5. Treinado para realizar cirurgias de emergência em caçadores (salvando vidas) e, simultaneamente, coletar dados biológicos e amostras para os experimentos da D.P.D. São os únicos profissionais autorizados a realizar modificações cirúrgicas em campo sem autorização prévia de Vivisect (exceto modificações graves).
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+                            <!-- Atribuições -->
+                            <div class="bg-[#141414] border border-[#333] rounded-lg p-4">
+                                <h4 class="font-mono-tech text-xs text-yellow-400 font-bold uppercase tracking-wider mb-3">
+                                    ▸ Atribuições Operacionais
+                                </h4>
+                                <ul class="space-y-2 text-sm text-gray-300">
+                                    <li><strong class="text-white">Cirurgias de emergência em campo:</strong> Estabilizar caçadores feridos, remover estilhaços, estancar sangramentos e realizar amputações, se necessário.</li>
+                                    <li><strong class="text-white">Coleta de dados e amostras:</strong> Extrair tecidos, sangue e fluidos de híbridos Classe C e de caçadores para relatórios do Nível -5.</li>
+                                    <li><strong class="text-white">Treinamento médico:</strong> Ensinar técnicas avançadas para os médicos de campo (Salve, Pulse, Tendon, etc.).</li>
+                                    <li><strong class="text-white">Teste de soros experimentais:</strong> Aplicar antídotos e medicamentos não aprovados pela D.P.D., mediante termo de consentimento.</li>
+                                    <li><strong class="text-white">Acompanhamento Classe S:</strong> Garantir a sobrevivência do alvo e da equipe em missões de alto risco.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Restrições -->
+                            <div class="bg-[#1b1212] border border-red-500/40 rounded-lg p-4">
+                                <h4 class="font-mono-tech text-xs text-red-400 font-bold uppercase tracking-wider mb-3">
+                                    ⚠ Restrições Estritas do Cargo
+                                </h4>
+                                <ul class="space-y-2 text-sm text-gray-300">
+                                    <li><strong class="text-red-300">Modificações graves proibidas sem aval:</strong> Não podem remover garras, caudas ou chifres sem autorização escrita de Vivisect.</li>
+                                    <li><strong class="text-red-300">Proibição de eutanásia (Classe C):</strong> Apenas Carrion (D.P.D.) e o Senhor Ashford (Classificador-Chefe) têm autoridade para abate.</li>
+                                    <li><strong class="text-red-300">Sem sigilo médico:</strong> Todos os dados coletados devem ser reportados ao Nível -5, mesmo os que pareçam irrelevantes.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tabela Hierárquica do Setor -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#262626] text-yellow-400 font-mono-tech uppercase text-xs">
+                                        <th class="p-3 border border-[#3a3a3a]">Setor</th>
+                                        <th class="p-3 border border-[#3a3a3a]">Cargo</th>
+                                        <th class="p-3 border border-[#3a3a3a]">Responde a</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-[#181818]">
+                                        <td class="p-3 border border-[#333] font-mono-tech text-yellow-300">D.P.D. / D.M.M.</td>
+                                        <td class="p-3 border border-[#333] font-bold text-white">Cientista-Médico</td>
+                                        <td class="p-3 border border-[#333] text-gray-300">Vivisect (e Produtor, em casos extremos)</td>
+                                    </tr>
+                                    <tr class="bg-[#1c1c1c]">
+                                        <td class="p-3 border border-[#333] font-mono-tech text-gray-300">D.P.D. / D.M.M.</td>
+                                        <td class="p-3 border border-[#333] text-white">Médicos de Campo</td>
+                                        <td class="p-3 border border-[#333] text-gray-300">Cientista-Médico (quando presente)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== ABA 2: DIVISÕES (8) ========== -->
+            <section id="tab-divisoes" class="tab-panel hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-white uppercase">As 8 Divisões da E.H.C</h2>
+                        <p class="text-sm text-gray-400">Cada divisão possui função específica e liderança designada.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5" id="division-filters">
+                        <button data-div-filter="all" class="div-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech font-bold bg-yellow-400 text-black cursor-pointer">TODAS</button>
+                        <button data-div-filter="operacional" class="div-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">OPERACIONAIS</button>
+                        <button data-div-filter="cientifica" class="div-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">MÉDICO / P&D</button>
+                        <button data-div-filter="suporte" class="div-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">SUPORTE & ADM</button>
+                    </div>
+                </div>
+
+                <div id="divisions-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                <!-- Observações Operacionais -->
+                <div class="bg-[#1a1a1a] border border-[#3a3a3a] border-l-4 border-l-yellow-400 rounded-xl p-5">
+                    <h3 class="font-mono-tech text-xs sm:text-sm font-bold text-yellow-400 uppercase tracking-wider mb-3">
+                        ⚠ Observações Operacionais de Integração
+                    </h3>
+                    <ul class="space-y-2 text-sm text-gray-300 list-disc pl-5">
+                        <li>As divisões não operam isoladas. Em missões de grande porte, a <strong class="text-white">D.O.T.</strong> atua em conjunto com a <strong class="text-white">D.L.T.</strong>, enquanto a <strong class="text-white">D.S.I.V.</strong> monitora tudo de dentro do complexo.</li>
+                        <li>O <strong class="text-white">Capitão Sapphire (Mikaboshi)</strong> tem autoridade para transitar entre todas as divisões, mas <strong class="text-red-300">não pode dar ordens diretas à D.P.D. ou à D.A.R.H.</strong> sem autorização do Alto Comando.</li>
+                        <li>O <strong class="text-white">Cientista-Médico</strong> possui autonomia limitada para cirurgias de emergência em campo, mas modificações graves exigem autorização escrita de <strong class="text-yellow-300">Vivisect</strong>.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- ========== ABA 3: COMPLEXO SUBTERRÂNEO ========== -->
+            <section id="tab-complexo" class="tab-panel hidden space-y-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white uppercase">Mapa Vertical do Complexo Subterrâneo</h2>
+                    <p class="text-sm text-gray-400">Clique em qualquer nível subterrâneo para inspecionar sua função, nível de segurança e restrições.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 items-start">
+                    <!-- Coluna Visual dos Níveis -->
+                    <div class="lg:col-span-3 space-y-3" id="levels-map"></div>
+
+                    <!-- Painel de Detalhes do Nível Selecionado -->
+                    <div class="lg:col-span-2 lg:sticky lg:top-36">
+                        <div id="level-detail-card" class="bg-[#1a1a1a] border border-[#3a3a3a] rounded-xl overflow-hidden shadow-xl">
+                            <div class="p-5 text-gray-400 font-mono-tech text-xs">
+                                Selecione um nível ao lado para carregar os dados táticos.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== ABA 4: AGENTES & CLASSES ========== -->
+            <section id="tab-agentes" class="tab-panel hidden space-y-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white uppercase mb-1">Classificação de Híbridos (Valor de Mercado)</h2>
+                    <p class="text-sm text-gray-400 mb-4">Todo híbrido (capturado ou funcionário) é categorizado pela E.H.C em uma das quatro classes abaixo.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="bg-[#1a1a1a] border border-yellow-400/50 rounded-xl p-4">
+                            <span class="font-mono-tech text-xs font-bold text-yellow-400">CLASSE S // ELITE</span>
+                            <p class="text-sm text-gray-300 mt-1.5">Raros e extremamente poderosos. Nunca são vendidos; mantidos como Forças Especiais.</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] border border-blue-400/50 rounded-xl p-4">
+                            <span class="font-mono-tech text-xs font-bold text-blue-400">CLASSE A // LUXO</span>
+                            <p class="text-sm text-gray-300 mt-1.5">Habilidades úteis e boa aparência. Destinados à venda para clientes ricos.</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] border border-gray-400/40 rounded-xl p-4">
+                            <span class="font-mono-tech text-xs font-bold text-gray-300">CLASSE B // MÃO DE OBRA</span>
+                            <p class="text-sm text-gray-300 mt-1.5">Habilidades medianas. Utilizados para trabalhos pesados e logística.</p>
+                        </div>
+                        <div class="bg-[#1a1a1a] border border-red-500/50 rounded-xl p-4">
+                            <span class="font-mono-tech text-xs font-bold text-red-400">CLASSE C // DESCARTÁVEIS</span>
+                            <p class="text-sm text-gray-300 mt-1.5">Defeitos físicos ou sem utilidade comercial. Isca, experimentos ou descarte.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registro de Agentes -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                        <h3 class="text-lg font-bold text-white uppercase tracking-wide flex items-center gap-2">
+                            <span class="w-2 h-5 bg-yellow-400 rounded-sm inline-block"></span>
+                            Registro de Agentes & Funções
+                        </h3>
+                        <div class="flex flex-wrap gap-1.5" id="agent-filters">
+                            <button data-agent-filter="all" class="agent-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech font-bold bg-yellow-400 text-black cursor-pointer">TODOS</button>
+                            <button data-agent-filter="S" class="agent-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">CLASSE S</button>
+                            <button data-agent-filter="A" class="agent-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">CLASSE A</button>
+                            <button data-agent-filter="B" class="agent-filter-btn px-3 py-1.5 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">CLASSE B</button>
+                        </div>
+                    </div>
+                    <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- ========== ABA 5: SISTEMA DE ETIQUETAS D.P.D. ========== -->
+            <section id="tab-etiquetas" class="tab-panel hidden space-y-6">
+                <div class="bg-[#1a1a1a] border border-[#333] rounded-xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <h2 class="text-xl sm:text-2xl font-black text-white uppercase">Sistema de Etiquetagem da D.P.D. — Classe C</h2>
+                        <span class="font-mono-tech text-xs px-2.5 py-1 rounded bg-red-500/15 border border-red-500/40 text-red-400 font-bold">
+                            NÍVEL -5 // RESTRITO
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-300">
+                        Etiquetas de plástico duro, grampeadas na orelha, no braço ou na base da cauda de cada híbrido Classe C. Cada uma contém um <strong class="text-white">número de série</strong> e uma <strong class="text-white">cor</strong> que define tratamento, destino e prazo de validade daquele “estoque”.
+                    </p>
+                </div>
+
+                <!-- Filtros por Categoria -->
+                <div class="flex flex-wrap gap-2" id="tag-filters">
+                    <button data-tag-filter="all" class="tag-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono-tech font-bold bg-yellow-400 text-black cursor-pointer">TODAS (9)</button>
+                    <button data-tag-filter="morte" class="tag-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">MORTE CERTA (3)</button>
+                    <button data-tag-filter="biologica" class="tag-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">UTILIDADE BIOLÓGICA (3)</button>
+                    <button data-tag-filter="testes" class="tag-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">TESTES & OBSERVAÇÃO (2)</button>
+                    <button data-tag-filter="excecoes" class="tag-filter-btn px-3.5 py-2 rounded-lg text-xs font-mono-tech bg-[#222] text-gray-300 hover:bg-[#333] cursor-pointer">EXCEÇÕES (1)</button>
+                </div>
+
+                <!-- Grid de Cards das 9 Etiquetas -->
+                <div id="tags-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <!-- Simulador de Reavaliação (18 Anos) -->
+                <div class="bg-[#1a1a1a] border border-yellow-400/60 rounded-xl overflow-hidden shadow-xl">
+                    <div class="hazard-stripe h-1.5"></div>
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-lg sm:text-xl font-black text-white uppercase">
+                                Simulador de Reavaliação — 18 Anos (D.A.R.H. / Sr. Ashford)
+                            </h3>
+                            <span class="font-mono-tech text-[11px] text-yellow-400 border border-yellow-400/40 bg-yellow-400/10 px-2 py-0.5 rounded">
+                                PROTOCOLO OBRIGATÓRIO
+                            </span>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-5">
+                            Ao completar <strong class="text-white">18 anos</strong>, todo híbrido com <strong class="text-yellow-300">Etiqueta Amarela</strong> perde sua proteção e passa por reavaliação obrigatória. Selecione a condição avaliada para emitir o laudo oficial:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+                            <div class="space-y-2.5">
+                                <label for="sim-condition" class="block font-mono-tech text-xs text-gray-400 uppercase tracking-wider">
+                                    Condição Clínica & Comportamental:
+                                </label>
+                                <select id="sim-condition" class="w-full bg-[#121212] border border-[#3a3a3a] focus:border-yellow-400 rounded-lg p-3 text-sm text-white outline-none cursor-pointer">
+                                    <option value="saudavel">Saudável, forte e com potencial de utilidade</option>
+                                    <option value="orgaos">Órgãos, olhos ou tecidos raros</option>
+                                    <option value="genetica">Características genéticas únicas (ex.: resistência a calor/força)</option>
+                                    <option value="inutil">Inútil, fraco, doente ou “sem valor”</option>
+                                    <option value="produtor">Aprovação direta do Produtor (exceção rara)</option>
+                                </select>
+                                <button id="btn-run-sim" class="w-full py-3 bg-yellow-400 hover:bg-yellow-300 active:scale-[0.99] text-black font-mono-tech font-black text-xs uppercase tracking-widest rounded-lg transition cursor-pointer">
+                                    EMITIR LAUDO DE REAVALIAÇÃO
+                                </button>
+                            </div>
+
+                            <div id="sim-result" class="bg-[#121212] border border-[#3a3a3a] rounded-xl p-4 font-mono-tech text-xs space-y-2">
+                                <div class="text-gray-400">Aguardando emissão do laudo...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- As 5 Regras de Ouro -->
+                <div class="bg-[#1a1a1a] border border-yellow-400/40 rounded-xl p-5 sm:p-6">
+                    <h3 class="font-mono-tech text-sm font-bold text-yellow-400 uppercase tracking-wider mb-4">
+                        ⚠ As 5 Regras de Ouro da Etiquetagem
+                    </h3>
+                    <ol class="space-y-2.5 text-sm text-gray-300 list-decimal pl-5">
+                        <li><strong class="text-white">A primeira etiqueta</strong> é sempre aplicada pelo Classificador-Chefe (<strong class="text-yellow-300">Senhor Ashford</strong>).</li>
+                        <li><strong class="text-white">As trocas</strong> podem ser feitas por Vivisect, Carrion, Moth ou Ashford, respeitando as permissões de cada cor.</li>
+                        <li><strong class="text-yellow-300">A Etiqueta Amarela é inviolável.</strong> Nenhum cientista ou oficial pode alterá-la sem o Produtor.</li>
+                        <li><strong class="text-gray-200">A Etiqueta Cinza é definitiva.</strong> Não há retorno para um Cinza, exceto por ordem direta do Produtor.</li>
+                        <li><strong class="text-white">A reavaliação dos 18 anos é obrigatória.</strong> Nenhum Amarelo pode ser ignorado após a maioridade; Ashford responde pela nova aplicação.</li>
+                    </ol>
+                </div>
+            </section>
+        </main>
+
+        <!-- Rodapé -->
+        <footer class="mt-auto border-t border-[#2b2b2b] bg-[#141414]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono-tech text-gray-500">
+                <span>E.H.C — ELITE HUNTING COMPANY // TERMINAL INTERNO</span>
+                <span class="text-yellow-400/80">USO EXCLUSIVO CORPORATIVO • CONFIDENCIAL</span>
+            </div>
+            <div class="hazard-stripe h-1.5 w-full"></div>
+        </footer>
+    </div>
+
+    <script>
+        // ===================== BASE DE DADOS INTERNA =====================
+        const HIERARCHY_DATA = [
+            {
+                id: 'conselho',
+                title: '1. O Conselho Sênior (O Topo)',
+                subtitle: 'Financiam a empresa e ditam as regras. Nunca aparecem em campo.',
+                badge: 'AUTORIDADE SUPREMA',
+                items: [
+                    { role: 'O Produtor (CEO / Chefe Supremo)', desc: 'Fundador da E.H.C. Figura misteriosa que nunca sai do complexo. Toma decisões finais sobre metas, capturas e "cirurgias de contenção". Todos respondem a ele.' },
+                    { role: 'Os Acionistas', desc: 'Humanos ricos que financiam as caçadas. Não têm poder militar, mas possuem poder de veto sobre quais híbridos serão vendidos.' }
+                ]
+            },
+            {
+                id: 'alto-comando',
+                title: '2. Alto Comando (O Cérebro)',
+                subtitle: 'Cuidam da logística, inteligência e estratégia em larga escala.',
+                badge: 'ESTRATÉGIA',
+                items: [
+                    { role: 'General de Operações', desc: 'Segundo no comando. Traduz as ordens do Produtor em missões reais. Raramente sai do complexo.' },
+                    { role: 'Diretor de Inteligência', desc: 'Responsável por drones, satélites, rastreamento e mapas sensoriais dos agentes.' },
+                    { role: 'Diretor de Logística', desc: 'Cuida de armas, veículos, alimentação e sistemas de refrigeração (essenciais para híbridos do frio).' },
+                    { role: 'Diretor de Segurança', desc: 'Responsável pela segurança interna e contenção de presas.' },
+                    { role: 'Diretor Administrativo', desc: 'Gerencia salários, contratos e a burocracia das vendas.' }
+                ]
+            },
+            {
+                id: 'oficiais',
+                title: '3. Oficiais de Campo (A Linha de Frente)',
+                subtitle: 'Executam missões, comandam equipes e garantem capturas.',
+                badge: 'COMANDO TÁTICO',
+                items: [
+                    { role: 'Capitão', desc: 'O mais alto posto em campo. Coordena múltiplas equipes e faz briefings pós-missão. (Ex: Mikaboshi "Sapphire")' },
+                    { role: 'Tenente', desc: 'Braço direito do Capitão. Lidera equipes de 5 a 8 caçadores.' },
+                    { role: 'Sub-tenente', desc: 'Autoridade máxima em missões pequenas e de alto risco. Foco em execução prática e disciplina. (Ex: Nanook "Cloud")' },
+                    { role: 'Alferes', desc: 'Oficiais iniciantes, promovidos após bom histórico de capturas.' }
+                ]
+            },
+            {
+                id: 'cacadores',
+                title: '4. Corpo de Caçadores (A Base)',
+                subtitle: 'Vão para o campo, seguem ordens e arriscam a vida.',
+                badge: 'EXECUÇÃO',
+                items: [
+                    { role: 'Caçador Sênior', desc: 'Veterano que treina novatos em campo.' },
+                    { role: 'Caçador Padrão', desc: 'O grosso da tropa. Já possui experiência operacional.' },
+                    { role: 'Caçador Novato', desc: 'Ainda em treinamento. Geralmente usado como isca se a missão der errado.' }
+                ]
+            },
+            {
+                id: 'apoio',
+                title: '5. Corpo de Apoio (Suporte Logístico)',
+                subtitle: 'Não vão para o combate direto, mas são essenciais.',
+                badge: 'SUPORTE',
+                items: [
+                    { role: 'Cargueiro', desc: 'Transporta equipamento pesado, presas e suprimentos. (Ex: Phaeton, o Centauro)' },
+                    { role: 'Médico de Campo', desc: 'Híbridos treinados em primeiros socorros.' },
+                    { role: 'Engenheiros Técnicos', desc: 'Cuidam de armas, chips de rastreamento e trajes especiais.' },
+                    { role: 'Cientista-Médico', desc: 'Sem patente militar. Ponte entre D.M.M. e D.P.D. — realiza cirurgias de emergência e coleta dados biológicos para o Nível -5.' }
+                ]
+            }
+        ];
+
+        const DIVISIONS_DATA = [
+            { code: 'D.O.T.', name: 'Divisão de Operações Táticas', motto: '“O punho de ferro da empresa.”', category: 'operacional', func: 'Executar caçadas, capturar alvos e eliminar ameaças.', subs: ['Esquadrão de Assalto: confronto direto e captura violenta.', 'Esquadrão de Emboscada: camuflagem, espera e imobilização (Nanook).', 'Esquadrão de Extração: trazer presa e agentes de volta.'] },
+            { code: 'D.I.R.', name: 'Divisão de Inteligência e Rastreamento', motto: '“Os olhos e ouvidos da empresa.”', category: 'operacional', func: 'Monitorar alvos, rastrear fugitivos e gerenciar drones/satélites.', subs: ['Setor de Rastreamento de Campo: acompanha missões em tempo real.', 'Setor de Contra-Inteligência: impede espionagem contra a E.H.C.'] },
+            { code: 'D.L.T.', name: 'Divisão de Logística e Transporte', motto: '“As pernas e as costas da empresa.”', category: 'suporte', func: 'Transportar equipamentos, armas e presas capturadas.', subs: ['Setor de Carga Pesada: move presas Classe S e bélicos (Phaeton).', 'Setor de Manutenção: veículos, trajes e armamento.'] },
+            { code: 'D.S.I.V.', name: 'Divisão de Segurança Interna e Vigilância', motto: '“O guarda-costas e o fiscal.”', category: 'operacional', func: 'Garantir ordem interna e fiscalizar a qualidade das presas.', subs: ['Patrulha de Corredores: rondas constantes.', 'Setor de Confinamento (O Porão): monitora celas no Nível -4 (Aurelian).'] },
+            { code: 'D.T.D.', name: 'Divisão de Treinamento e Doutrina', motto: '“A escola da empresa.”', category: 'suporte', func: 'Treinar novos caçadores e manter veteranos afiados.', subs: ['Setor de Combate Físico: artes marciais e imobilização.', 'Setor de Tática e Planejamento: briefings (Mikaboshi "Sapphire").'] },
+            { code: 'D.P.D.', name: 'Divisão de Pesquisa e Desenvolvimento', motto: '“O bisturi e a seringa da empresa.”', category: 'cientifica', restricted: true, func: 'Pesquisas genéticas, modificação de híbridos e tecnologia de rastreamento.', subs: ['Genética e Biotecnologia: DNA e linhagens.', 'Cirurgia e Modificação: cirurgias de contenção.', 'Observação e Testes: testes de estresse e toxinas em Classe C (Nível -5).'] },
+            { code: 'D.M.M.', name: 'Divisão Médica e de Reabilitação', motto: '“O curativo da empresa.”', category: 'cientifica', func: 'Saúde dos agentes e primeiros socorros. Ponte direta com o Cientista-Médico.', subs: ['Setor de Reabilitação: agentes feridos em campo.', 'Setor de Campo: médicos que acompanham missões.'] },
+            { code: 'D.A.R.H.', name: 'Divisão Administrativa e de Recursos Humanos', motto: '“A burocracia da empresa.”', category: 'suporte', func: 'Salários, contratos e documentação das vendas.', subs: ['Setor de Contratos: negocia com clientes ricos.', 'Setor de Classificação: define Classe S, A, B ou C.'] }
+        ];
+
+        const LEVELS_DATA = [
+            { level: 'NÍVEL -1', name: 'Portão e Garagem', sec: 'PADRÃO', color: 'border-gray-400', badge: 'bg-gray-500/20 text-gray-300', desc: 'Acesso principal do complexo subterrâneo. Abriga a frota de veículos blindados, cargueiros pesados e docas de carga/descarga.', restrictions: 'Inspeção obrigatória de entrada e saída de carga.' },
+            { level: 'NÍVEL -2', name: 'Alojamento e Refeitório', sec: 'BAIXO / INTERNO', color: 'border-blue-400', badge: 'bg-blue-500/20 text-blue-300', desc: 'Setor residencial para o corpo de caçadores e apoio. Inclui dormitórios, refeitório e áreas controladas de descanso.', restrictions: 'Circulação permitida a agentes em serviço.' },
+            { level: 'NÍVEL -3', name: 'Centro de Comando', sec: 'ALTO', color: 'border-yellow-400', badge: 'bg-yellow-400/20 text-yellow-300', desc: 'Coração estratégico da E.H.C. Salas de briefing, mapas sensoriais em tempo real, drones e comunicações criptografadas.', restrictions: 'Acesso restrito a Oficiais, Inteligência e Alto Comando.' },
+            { level: 'NÍVEL -4', name: 'Setor de Confinamento (O Porão)', sec: 'CRÍTICO', color: 'border-orange-500', badge: 'bg-orange-500/20 text-orange-300', desc: 'Celas de contenção para híbridos capturados. Vigilância constante da D.S.I.V. e controle de integridade física das presas.', restrictions: 'Entrada apenas com credencial D.S.I.V. ou escolta armada.' },
+            { level: 'NÍVEL -5', name: 'Laboratórios de Modificação (D.P.D.)', sec: 'PROIBIDO / MÁXIMO', color: 'border-red-500', badge: 'bg-red-500/20 text-red-400', desc: 'Cirurgias de contenção, biotecnologia, testes destrutivos e processamento de híbridos Classe C.', restrictions: 'ACESSO PROIBIDO. Somente Produtor, Vivisect, Carrion, Moth, Ashford e Cientista-Médico autorizado.' }
+        ];
+
+        const AGENTS_DATA = [
+            { name: 'Mikaboshi (Sapphire)', rank: 'Capitão', division: 'D.T.D. (Treinamento)', cls: 'S', role: 'Treinamento, briefings e comando em campo. Transita entre divisões (exceto ordens diretas à D.P.D./D.A.R.H.).' },
+            { name: 'Nanook (Cloud)', rank: 'Sub-tenente', division: 'D.O.T. (Operações)', cls: 'S', role: 'Captura de alto valor, emboscadas e disciplina tática.' },
+            { name: 'Lux', rank: 'Tenente', division: 'D.O.T. / D.P.D.', cls: 'S', role: 'Eliminação silenciosa e contenção de alvos críticos.' },
+            { name: 'Onyx', rank: 'Tenente', division: 'D.O.T. (Emboscada)', cls: 'S', role: 'Caça tática e testes de campo.' },
+            { name: 'Phaeton', rank: 'Cargueiro', division: 'D.L.T. (Logística)', cls: 'B', role: 'Transporte de carga pesada, presas e equipamento bélico.' },
+            { name: 'Aurelian', rank: 'Vigilante', division: 'D.S.I.V. (Segurança)', cls: 'A', role: 'Vigilância interna e controle de qualidade das presas.' },
+            { name: 'Cientista-Médico', rank: 'Sem patente militar', division: 'D.P.D. / D.M.M.', cls: 'S ou A', role: 'Cirurgias de emergência em campo, coleta de dados para o Nível -5 e suporte a missões Classe S.' }
+        ];
+
+        const TAGS_DATA = [
+            { color: 'Cinza', hex: '#9ca3af', cat: 'morte', risk: 'LETAL // DEFINITIVA', name: '“O Abate” (Sentença Administrativa)', meaning: 'Decisão puramente administrativa (corte de custos, falta de espaço ou órgãos frescos). Sem apelação.', destiny: 'Sala de Processamento, sacrifício e incinerador. Número riscado da lista.', auth: 'Produtor, Vivisect, Carrion, Ashford.' },
+            { color: 'Vermelha', hex: '#ff3333', cat: 'morte', risk: 'LETAL // EXPERIMENTO', name: '“Teste Destrutivo”', meaning: 'Experimentos que sabidamente matarão o híbrido (armas químicas, venenos, cirurgias radicais).', destiny: 'Morte certa, documentada em detalhes para fins científicos.', auth: 'Vivisect, Carrion, Moth (raro).' },
+            { color: 'Preta', hex: '#111111', border: '#666', cat: 'morte', risk: 'LETAL // PERIGO EXTREMO', name: '“Isolamento e Eutanásia”', meaning: 'Perigosos demais para qualquer experimento (força bruta, habilidades psíquicas ou contágio).', destiny: 'Isolamento máximo até injeção letal. Sem contato humano.', auth: 'Vivisect, Ashford (com relatório).' },
+            { color: 'Azul', hex: '#3b82f6', cat: 'biologica', risk: 'ALTO // EXTRAÇÃO', name: '“Reserva Biológica”', meaning: 'Possui órgãos, olhos ou tecidos raros úteis para transplantes em agentes Classe S ou cientistas.', destiny: 'Mantido vivo como armazém de peças. Extrações repetidas sob anestesia até morrer.', auth: 'Vivisect, Ashford.' },
+            { color: 'Roxa', hex: '#a855f7', cat: 'biologica', risk: 'ALTO // BIOLÓGICO', name: '“Plataforma Viral”', meaning: 'Incubadora para vírus, bactérias e parasitas experimentais.', destiny: 'Isolamento em celas de vidro. Sobreviventes viram portadores crônicos.', auth: 'Moth, Vivisect.' },
+            { color: 'Laranja', hex: '#f97316', cat: 'biologica', risk: 'ALTO // GENÉTICO', name: '“Recurso Híbrido”', meaning: 'Características genéticas únicas usadas para procriação forçada.', destiny: 'Filhotes vão para Etiqueta Amarela. Pais vão para Cinza quando perdem fertilidade.', auth: 'Moth, Vivisect.' },
+            { color: 'Verde', hex: '#22c55e', cat: 'testes', risk: 'MÉDIO-ALTO // ESTRESSE', name: '“Teste de Estresse” (Última Chance)', meaning: 'Testes de resistência: choques, privação de sono, temperaturas extremas e venenos.', destiny: 'Sobrevivente pode subir para Classe B (raro); inútil recebe Cinza.', auth: 'Vivisect, Moth, Ashford.' },
+            { color: 'Marrom', hex: '#92400e', cat: 'testes', risk: 'MÉDIO // PASSIVO', name: '“Observação Passiva”', meaning: 'Coleta de sangue, tecidos e monitoramento comportamental em condições precárias.', destiny: 'Sangrias semanais e ração barata até morte por doença ou desnutrição.', auth: 'Ashford, Carrion.' },
+            { color: 'Amarela', hex: '#ffcc00', cat: 'excecoes', risk: 'PROTEGIDA (0–17 ANOS)', name: '“Observação Prolongada”', meaning: 'Exclusiva para menores de idade (até 17 anos completos). Nenhum teste ou violência permitido.', destiny: 'Protegida até os 18 anos, quando ocorre reavaliação obrigatória com Ashford.', auth: 'Somente o Produtor (Ashford apenas grampeia).' }
+        ];
+
+        const SIM_OUTCOMES = {
+            saudavel: { tag: 'Verde — Teste de Estresse', hex: '#22c55e', code: 'DPD-REV-GRN', cond: 'Sujeito saudável, forte e com potencial de utilidade.', dest: 'Encaminhado aos Testes de Estresse. Sobrevivência pode elevar para Classe B; falha resulta em Etiqueta Cinza.' },
+            orgaos: { tag: 'Azul — Reserva Biológica', hex: '#3b82f6', code: 'DPD-REV-BLU', cond: 'Órgãos, olhos ou tecidos raros identificados em exame.', dest: 'Transferido para cela limpa como estoque vivo de peças para transplantes.' },
+            genetica: { tag: 'Laranja — Recurso Híbrido', hex: '#f97316', code: 'DPD-REV-ORG', cond: 'Características genéticas únicas confirmadas.', dest: 'Alocado no programa de procriação forçada. Descendentes recebem Etiqueta Amarela.' },
+            inutil: { tag: 'Cinza — O Abate', hex: '#9ca3af', code: 'DPD-REV-GRY', cond: 'Considerado inútil, fraco, doente ou “sem valor”.', dest: 'Sentença administrativa definitiva. Encaminhamento imediato à Sala de Processamento.' },
+            produtor: { tag: 'Amarela (Estendida)', hex: '#ffcc00', code: 'DPD-REV-YEL-EX', cond: 'Aprovação direta do Produtor (exceção extremamente rara).', dest: 'Proteção da Etiqueta Amarela mantida por tempo indeterminado.' }
+        };
+
+        // ===================== RENDERIZAÇÃO =====================
+        function renderHierarchy() {
+            const container = document.getElementById('hierarchy-container');
+            container.innerHTML = HIERARCHY_DATA.map((group, idx) => `
+                <div class="searchable-item bg-[#1a1a1a] border border-[#333] rounded-xl overflow-hidden">
+                    <button type="button" data-acc-btn="${group.id}" class="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#222] transition cursor-pointer">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-bold text-white text-sm sm:text-base">${group.title}</span>
+                                <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-yellow-400/10 text-yellow-400 border border-yellow-400/30">${group.badge}</span>
+                            </div>
+                            <p class="text-xs text-gray-400 mt-0.5">${group.subtitle}</p>
+                        </div>
+                        <svg class="w-5 h-5 text-yellow-400 shrink-0 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}" data-acc-icon="${group.id}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div data-acc-body="${group.id}" class="accordion-content border-t border-[#2b2b2b] bg-[#151515]" style="max-height: ${idx === 0 ? '600px' : '0px'}; opacity: ${idx === 0 ? '1' : '0'};">
+                        <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${group.items.map(it => `
+                                <div class="bg-[#1e1e1e] border border-[#333] rounded-lg p-3.5">
+                                    <div class="font-bold text-yellow-400 text-sm mb-1">${it.role}</div>
+                                    <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">${it.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('[data-acc-btn]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-acc-btn');
+                    const body = container.querySelector(`[data-acc-body="${id}"]`);
+                    const icon = container.querySelector(`[data-acc-icon="${id}"]`);
+                    const isOpen = body.style.maxHeight !== '0px' && body.style.maxHeight !== '';
+                    body.style.maxHeight = isOpen ? '0px' : '700px';
+                    body.style.opacity = isOpen ? '0' : '1';
+                    icon.classList.toggle('rotate-180', !isOpen);
+                });
+            });
+        }
+
+        function renderDivisions(filter = 'all') {
+            const grid = document.getElementById('divisions-grid');
+            const list = filter === 'all' ? DIVISIONS_DATA : DIVISIONS_DATA.filter(d => d.category === filter);
+            grid.innerHTML = list.map(d => `
+                <article class="searchable-item bg-[#1a1a1a] border ${d.restricted ? 'border-red-500/50' : 'border-[#333]'} rounded-xl p-5 flex flex-col justify-between hover:border-yellow-400/60 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="font-mono-tech text-sm font-black px-2.5 py-0.5 rounded bg-yellow-400 text-black">${d.code}</span>
+                            ${d.restricted ? '<span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/40">NÍVEL -5 RESTRITO</span>' : ''}
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">${d.name}</h3>
+                        <p class="font-mono-tech text-xs italic text-yellow-400/90 mt-0.5 mb-3">${d.motto}</p>
+                        <p class="text-sm text-gray-300 mb-3"><strong class="text-white">Função:</strong> ${d.func}</p>
+                        <ul class="space-y-1 text-xs sm:text-sm text-gray-400 list-disc pl-4">
+                            ${d.subs.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderLevels(activeIndex = 4) {
+            const map = document.getElementById('levels-map');
+            map.innerHTML = LEVELS_DATA.map((l, i) => `
+                <button type="button" data-level-idx="${i}" class="w-full text-left p-4 rounded-xl border-2 transition cursor-pointer flex items-center justify-between gap-3 ${i === activeIndex ? `bg-[#222] ${l.color} shadow-lg` : 'bg-[#1a1a1a] border-[#333] hover:border-[#555]'}">
+                    <div>
+                        <span class="font-mono-tech text-xs font-bold text-yellow-400">${l.level}</span>
+                        <h4 class="text-sm sm:text-base font-bold text-white">${l.name}</h4>
+                    </div>
+                    <span class="font-mono-tech text-[10px] px-2 py-1 rounded ${l.badge} uppercase font-bold">${l.sec}</span>
+                </button>
+            `).join('');
+
+            const detail = document.getElementById('level-detail-card');
+            const cur = LEVELS_DATA[activeIndex];
+            detail.innerHTML = `
+                <div class="${activeIndex === 4 ? 'hazard-stripe' : 'bg-yellow-400'} h-2"></div>
+                <div class="p-5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-mono-tech text-xs font-bold text-yellow-400">${cur.level}</span>
+                        <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded ${cur.badge} font-bold">${cur.sec}</span>
+                    </div>
+                    <h3 class="text-xl font-black text-white">${cur.name}</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">${cur.desc}</p>
+                    <div class="bg-[#121212] border border-[#333] rounded-lg p-3">
+                        <div class="font-mono-tech text-[11px] text-red-400 font-bold uppercase mb-1">Restrições de Acesso</div>
+                        <p class="text-xs text-gray-300">${cur.restrictions}</p>
+                    </div>
+                </div>
+            `;
+
+            map.querySelectorAll('[data-level-idx]').forEach(btn => {
+                btn.addEventListener('click', () => renderLevels(Number(btn.getAttribute('data-level-idx'))));
+            });
+        }
+
+        function renderAgents(filter = 'all') {
+            const grid = document.getElementById('agents-grid');
+            const list = filter === 'all' ? AGENTS_DATA : AGENTS_DATA.filter(a => a.cls.includes(filter));
+            grid.innerHTML = list.map(a => `
+                <article class="searchable-item bg-[#1a1a1a] border border-[#333] rounded-xl p-5 hover:border-yellow-400/60 transition">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="font-mono-tech text-[11px] px-2 py-0.5 rounded font-bold ${a.cls.includes('S') ? 'bg-yellow-400/15 text-yellow-400 border border-yellow-400/40' : a.cls.includes('A') ? 'bg-blue-500/15 text-blue-400 border border-blue-500/40' : 'bg-gray-500/15 text-gray-300 border border-gray-500/40'}">
+                            CLASSE ${a.cls}
+                        </span>
+                        <span class="font-mono-tech text-[11px] text-gray-400">${a.rank}</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">${a.name}</h4>
+                    <p class="font-mono-tech text-xs text-yellow-400/90 mb-2">${a.division}</p>
+                    <p class="text-sm text-gray-300">${a.role}</p>
+                </article>
+            `).join('');
+        }
+
+        function renderTags(filter = 'all') {
+            const grid = document.getElementById('tags-grid');
+            const list = filter === 'all' ? TAGS_DATA : TAGS_DATA.filter(t => t.cat === filter);
+            grid.innerHTML = list.map(t => `
+                <article class="searchable-item bg-[#1a1a1a] border border-[#333] rounded-xl p-5 flex flex-col gap-2 hover:border-yellow-400/60 transition">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-4 h-4 rounded-full shrink-0 border" style="background:${t.hex}; border-color:${t.border || '#fff'};"></span>
+                            <h4 class="font-bold text-white text-base">Etiqueta ${t.color}</h4>
+                        </div>
+                        <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#262626] text-gray-300">${t.risk}</span>
+                    </div>
+                    <div class="font-mono-tech text-xs text-yellow-400">${t.name}</div>
+                    <p class="text-xs sm:text-sm text-gray-300"><strong class="text-white">Significado:</strong> ${t.meaning}</p>
+                    <p class="text-xs sm:text-sm text-gray-300"><strong class="text-white">Destino:</strong> ${t.destiny}</p>
+                    <p class="text-xs text-gray-400 mt-auto pt-2 border-t border-[#2b2b2b] font-mono-tech">
+                        <strong class="text-gray-200">Autoridade:</strong> ${t.auth}
+                    </p>
+                </article>
+            `).join('');
+        }
+
+        // ===================== INTERATIVIDADE =====================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                const active = btn.getAttribute('data-tab') === tabId;
+                btn.classList.toggle('bg-yellow-400', active);
+                btn.classList.toggle('text-black', active);
+                btn.classList.toggle('bg-[#222]', !active);
+                btn.classList.toggle('text-gray-300', !active);
+            });
+            document.getElementById('global-search').dispatchEvent(new Event('input'));
+        }
+
+        function setActiveFilterBtn(selector, activeBtn) {
+            document.querySelectorAll(selector).forEach(b => {
+                const isTarget = b === activeBtn;
+                b.classList.toggle('bg-yellow-400', isTarget);
+                b.classList.toggle('text-black', isTarget);
+                b.classList.toggle('font-bold', isTarget);
+                b.classList.toggle('bg-[#222]', !isTarget);
+                b.classList.toggle('text-gray-300', !isTarget);
+            });
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHierarchy();
+            renderDivisions();
+            renderLevels(4);
+            renderAgents();
+            renderTags();
+
+            // Tela de Acesso
+            const access = document.getElementById('access-screen');
+            const app = document.getElementById('main-app');
+            document.getElementById('btn-enter').addEventListener('click', () => {
+                access.style.opacity = '0';
+                setTimeout(() => {
+                    access.classList.add('hidden');
+                    app.classList.remove('hidden');
+                    app.classList.add('flex');
+                }, 300);
+            });
+
+            const lockFn = () => {
+                app.classList.add('hidden');
+                app.classList.remove('flex');
+                access.classList.remove('hidden');
+                requestAnimationFrame(() => access.style.opacity = '1');
+            };
+            document.getElementById('btn-lock').addEventListener('click', lockFn);
+            document.getElementById('btn-lock-desktop').addEventListener('click', lockFn);
+
+            // Navegação por Abas
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+            });
+
+            // Expandir/Recolher todos os accordions
+            let allExpanded = false;
+            document.getElementById('toggle-all-accordions').addEventListener('click', () => {
+                allExpanded = !allExpanded;
+                document.querySelectorAll('[data-acc-body]').forEach(body => {
+                    body.style.maxHeight = allExpanded ? '700px' : '0px';
+                    body.style.opacity = allExpanded ? '1' : '0';
+                });
+                document.querySelectorAll('[data-acc-icon]').forEach(icon => {
+                    icon.classList.toggle('rotate-180', allExpanded);
+                });
+            });
+
+            // Filtros
+            document.querySelectorAll('.div-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setActiveFilterBtn('.div-filter-btn', btn);
+                    renderDivisions(btn.getAttribute('data-div-filter'));
+                });
+            });
+            document.querySelectorAll('.agent-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setActiveFilterBtn('.agent-filter-btn', btn);
+                    renderAgents(btn.getAttribute('data-agent-filter'));
+                });
+            });
+            document.querySelectorAll('.tag-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    setActiveFilterBtn('.tag-filter-btn', btn);
+                    renderTags(btn.getAttribute('data-tag-filter'));
+                });
+            });
+
+            // Busca em Tempo Real
+            document.getElementById('global-search').addEventListener('input', (e) => {
+                const q = e.target.value.trim().toLowerCase();
+                document.querySelectorAll('.searchable-item').forEach(el => {
+                    const match = !q || el.innerText.toLowerCase().includes(q);
+                    el.style.display = match ? '' : 'none';
+                });
+            });
+
+            // Simulador de Reavaliação (18 anos)
+            document.getElementById('btn-run-sim').addEventListener('click', () => {
+                const key = document.getElementById('sim-condition').value;
+                const out = SIM_OUTCOMES[key];
+                const res = document.getElementById('sim-result');
+                res.innerHTML = `
+                    <div class="flex items-center justify-between border-b border-[#333] pb-2">
+                        <span class="text-yellow-400 font-bold">LAUDO OFICIAL // D.A.R.H.</span>
+                        <span class="text-gray-400">${out.code}</span>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <span class="w-3.5 h-3.5 rounded-full border border-white shrink-0" style="background:${out.hex};"></span>
+                        <span class="text-white font-bold text-sm">NOVA ETIQUETA: ${out.tag}</span>
+                    </div>
+                    <p class="text-gray-300"><strong class="text-gray-200">Avaliação:</strong> ${out.cond}</p>
+                    <p class="text-gray-300"><strong class="text-gray-200">Destino:</strong> ${out.dest}</p>
+                    <div class="text-[11px] text-gray-500 pt-2 border-t border-[#2b2b2b]">
+                        Responsável pela aplicação: Classificador-Chefe (Senhor Ashford)
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>
