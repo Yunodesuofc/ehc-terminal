@@ -463,3 +463,1284 @@
 
         .task-card.is-falhada {
             border-left: 4px solid var(--accent-red);
+            background-color: #261919;
+        }
+
+        .task-card.is-pendente {
+            border-left: 4px solid var(--accent-yellow);
+        }
+
+        .task-check-wrap {
+            padding-top: 2px;
+        }
+
+        .task-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-green);
+            cursor: pointer;
+        }
+
+        .task-body {
+            min-width: 0;
+        }
+
+        .task-title {
+            font-weight: 700;
+            color: var(--text-white);
+            font-size: 0.94rem;
+            margin-bottom: 3px;
+        }
+
+        .task-card.is-concluida .task-title {
+            text-decoration: line-through;
+            color: #9ee5bb;
+        }
+
+        .task-desc {
+            color: #c8c8c8;
+            font-size: 0.86rem;
+            line-height: 1.45;
+        }
+
+        .task-meta-row {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-meta {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+        }
+
+        /* Cronômetro Interativo */
+        .timer-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 8px;
+            background: #141414;
+            border: 1px solid #3a3a3a;
+            border-radius: 5px;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+        }
+
+        .timer-display {
+            color: var(--accent-yellow);
+            font-weight: bold;
+            min-width: 48px;
+            text-align: center;
+        }
+
+        .timer-warning {
+            color: var(--accent-red) !important;
+            animation: pulse-red 1s infinite;
+        }
+
+        .btn-timer {
+            background: #2a2a2a;
+            color: var(--accent-yellow);
+            border: 1px solid #555;
+            padding: 2px 7px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            transition: all 0.15s;
+        }
+
+        .btn-timer:hover {
+            background: var(--accent-yellow);
+            color: #000000;
+            border-color: var(--accent-yellow);
+        }
+
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+
+        .task-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: flex-end;
+            min-width: 126px;
+        }
+
+        .status-select {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 5px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .status-select.st-pendente {
+            background-color: var(--accent-yellow-dim);
+            color: var(--accent-yellow);
+            border: 1px solid rgba(255, 204, 0, 0.5);
+        }
+
+        .status-select.st-concluida {
+            background-color: var(--accent-green-dim);
+            color: var(--accent-green);
+            border: 1px solid rgba(46, 204, 113, 0.5);
+        }
+
+        .status-select.st-falhada {
+            background-color: var(--accent-red-dim);
+            color: #ff6666;
+            border: 1px solid rgba(255, 51, 51, 0.55);
+        }
+
+        /* Anotações do Supervisor */
+        .notes-area {
+            margin-top: 18px;
+            padding: 14px;
+            background-color: #161616;
+            border: 1px dashed var(--border-light);
+            border-radius: 8px;
+        }
+
+        .notes-area label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: bold;
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .notes-area textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        /* Modal de confirmação inline (substitui confirm()) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--accent-red);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-box h3 {
+            margin: 0 0 10px;
+            color: var(--accent-red);
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .modal-box p {
+            margin: 0 0 18px;
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        /* Rodapé */
+        footer {
+            margin-top: auto;
+            background-color: #0e0e0e;
+            border-top: 1px solid var(--border-metal);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .footer-inner {
+            padding: 12px 16px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 680px) {
+            .task-card {
+                grid-template-columns: auto 1fr;
+            }
+            .task-controls {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                width: 100%;
+                padding-top: 6px;
+                border-top: 1px dashed var(--border-metal);
+            }
+        }
+
+        /* =========================================================
+           REGRAS DE IMPRESSÃO / SALVAR COMO PDF (A4 LIMPO)
+           ========================================================= */
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm 10mm;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #111111 !important;
+                font-size: 9.5pt;
+            }
+
+            .no-print,
+            .toast-container,
+            .modal-backdrop,
+            .btn-timer {
+                display: none !important;
+            }
+
+            .classified-strip {
+                background: #111111 !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .hazard-bar,
+            .hazard-bar-thin,
+            .category-header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 10px 0;
+            }
+
+            .panel {
+                background: #ffffff !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+
+            .app-header {
+                border-bottom: 2px solid #111111 !important;
+            }
+
+            .app-header h1 {
+                color: #000000 !important;
+            }
+
+            .dossier-meta {
+                background: #f4f4f4 !important;
+                border: 1px solid #999 !important;
+                border-left: 4px solid #ffcc00 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .dossier-meta strong {
+                color: #000000 !important;
+            }
+
+            .quote-box {
+                background: #f9f9f9 !important;
+                color: #333333 !important;
+                border-left: 4px solid #ffcc00 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .supervisor-quote {
+                color: #222222 !important;
+            }
+
+            .supervisor-penalty {
+                color: #990000 !important;
+            }
+
+            .task-card {
+                background: #ffffff !important;
+                color: #111111 !important;
+                border-bottom: 1px solid #cccccc !important;
+                grid-template-columns: auto 1fr auto !important;
+            }
+
+            .task-title {
+                color: #000000 !important;
+            }
+
+            .task-desc {
+                color: #333333 !important;
+            }
+
+            .timer-controls {
+                background: #f2f2f2 !important;
+                border: 1px solid #888 !important;
+            }
+
+            .timer-display {
+                color: #000000 !important;
+            }
+
+            .task-controls .btn {
+                display: none !important;
+            }
+
+            .status-select {
+                border: 1px solid #555 !important;
+                background: #f2f2f2 !important;
+                color: #000000 !important;
+                appearance: none;
+                -webkit-appearance: none;
+            }
+
+            .notes-area {
+                background: #ffffff !important;
+                border: 1px dashed #666666 !important;
+            }
+
+            .notes-area label {
+                color: #000000 !important;
+            }
+
+            .notes-area textarea {
+                background: #ffffff !important;
+                color: #111111 !important;
+                border: 1px solid #cccccc !important;
+            }
+
+            footer {
+                background: #ffffff !important;
+                color: #333333 !important;
+                border-top: 1px solid #999 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hazard-bar"></div>
+    <div class="classified-strip">
+        <span>CLASSIFICADO</span> // E.H.C D.T.D. — GERADOR DE CHECKLISTS OPERACIONAIS
+    </div>
+
+    <main class="container">
+        <!-- Cabeçalho Principal -->
+        <header class="app-header">
+            <h1>E.H.C — DIVISÃO DE TREINAMENTO E DOUTRINA</h1>
+            <div class="subtitle">GERADOR ANTI-REPETIÇÃO DE CHECKLISTS // CAÇADORES NOVATOS</div>
+        </header>
+
+        <!-- 1. Painel de Configuração (oculto na impressão) -->
+        <section class="panel no-print" aria-label="Configuração do Recruta">
+            <div class="panel-title">
+                <span>// 01. PARÂMETROS DO RECRUTA &amp; GERAÇÃO</span>
+                <span class="history-badge">HISTÓRICO ÚNICO: <strong id="history-count">0</strong> TAREFAS</span>
+            </div>
+
+            <div class="config-grid">
+                <div class="field-group">
+                    <label for="input-recruta">Nome do Recruta</label>
+                    <input type="text" id="input-recruta" placeholder="Ex: Nome do personagem (opcional)">
+                </div>
+                <div class="field-group">
+                    <label for="input-codinome">Codinome / Callsign</label>
+                    <input type="text" id="input-codinome" placeholder="Ex: Amber-XX (ou pendente)">
+                </div>
+                <div class="field-group">
+                    <label for="select-supervisor">Supervisor Designado</label>
+                    <select id="select-supervisor">
+                        <option value="Sub-tenente Nanook (Amber-07)">Sub-tenente Nanook (Amber-07)</option>
+                        <option value="Capitão Mikaboshi (Sapphire)">Capitão Mikaboshi (Sapphire)</option>
+                        <option value="Tenente Lux">Tenente Lux</option>
+                        <option value="Tenente Onyx">Tenente Onyx</option>
+                        <option value="Vigilante Aurelian">Vigilante Aurelian</option>
+                        <option value="ALEATORIO">Outro / Sortear Aleatório</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="counts-grid">
+                <div class="field-group">
+                    <label for="count-basicas">Básicas (Nível -2)</label>
+                    <input type="number" id="count-basicas" min="0" max="10" value="3">
+                </div>
+                <div class="field-group">
+                    <label for="count-campo">Campo (Nível -1)</label>
+                    <input type="number" id="count-campo" min="0" max="10" value="2">
+                </div>
+                <div class="field-group">
+                    <label for="count-avancadas">Avançadas (Nível -4 / -5)</label>
+                    <input type="number" id="count-avancadas" min="0" max="10" value="2">
+                </div>
+                <div class="field-group">
+                    <label for="count-adm">Administrativas (D.A.R.H.)</label>
+                    <input type="number" id="count-adm" min="0" max="10" value="2">
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" id="btn-generate">
+                        ⚡ Gerar Nova Checklist (Anti-Repetição)
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-copy-md">
+                        📋 Copiar em Markdown (Discord / RP)
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-print">
+                        🖨 Imprimir / Salvar PDF
+                    </button>
+                </div>
+                <button type="button" class="btn btn-danger btn-sm" id="btn-reset-history">
+                    🗑 Zerar Histórico
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. Dossiê da Checklist Interativa -->
+        <section class="panel" id="checklist-panel">
+            <div class="panel-title">
+                <span>// 02. DOSSIÊ OPERACIONAL DO RECRUTA</span>
+                <span id="doc-ref-display">DOC-REF: DTD-CKL-0000</span>
+            </div>
+
+            <div class="dossier-meta">
+                <div>
+                    <strong>Recruta</strong>
+                    <span id="meta-recruta">— Não especificado —</span>
+                </div>
+                <div>
+                    <strong>Patente Atual</strong>
+                    <span>Caçador Novato</span>
+                </div>
+                <div>
+                    <strong>Supervisor Designado</strong>
+                    <span id="meta-supervisor">Sub-tenente Nanook (Amber-07)</span>
+                </div>
+                <div>
+                    <strong>Data de Emissão</strong>
+                    <span id="meta-data">—</span>
+                </div>
+            </div>
+
+            <!-- Banner Dinâmico do Supervisor -->
+            <div class="quote-box" id="supervisor-banner">
+                <div class="supervisor-quote" id="supervisor-quote"></div>
+                <div class="supervisor-penalty" id="supervisor-penalty"></div>
+            </div>
+
+            <!-- Barra de Progresso -->
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <span>PROGRESSO DA MISSÃO</span>
+                    <strong id="progress-text">0 de 0 tarefas concluídas (0%)</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Lista de Tarefas Renderizadas -->
+            <div id="tasks-container"></div>
+
+            <!-- Anotações do Supervisor -->
+            <div class="notes-area">
+                <label for="supervisor-notes">📝 Observações e Anotações do Supervisor</label>
+                <textarea id="supervisor-notes" placeholder="Registre incidentes, infrações, atrasos, elogios raros ou recomendações disciplinares..."></textarea>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            E.H.C — ELITE HUNTING COMPANY // DIVISÃO DE TREINAMENTO E DOUTRINA (D.T.D.) • USO INTERNO EXCLUSIVO
+        </div>
+        <div class="hazard-bar-thin"></div>
+    </footer>
+
+    <!-- Container de Toasts -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Modal de Confirmação Inline (sem window.confirm) -->
+    <div class="modal-backdrop" id="confirm-modal">
+        <div class="modal-box">
+            <h3>⚠ Confirmar Limpeza de Histórico</h3>
+            <p>Isso apagará o registro de todas as tarefas já sorteadas no seu navegador, permitindo que combinações antigas voltem a aparecer. A checklist atual será mantida até você gerar uma nova.</p>
+            <div class="btn-group" style="justify-content: flex-end;">
+                <button type="button" class="btn btn-secondary btn-sm" id="modal-cancel">Cancelar</button>
+                <button type="button" class="btn btn-danger btn-sm" id="modal-confirm">Confirmar e Zerar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           MOTOR PROCEDURAL ANTI-REPETIÇÃO — E.H.C. (100% OFFLINE)
+           ========================================================= */
+
+        const STORAGE_KEYS = {
+            STATE: 'ehc_dtd_checklist_state_v1',
+            HISTORY: 'ehc_dtd_seen_hashes_v1'
+        };
+
+        // Configuração dinâmica de cada Supervisor
+        const SUPERVISORES = {
+            'Nanook': {
+                nome: 'Sub-tenente Nanook (Amber-07)',
+                minMin: 8, maxMin: 15,
+                quote: '“Faça rápido, faça direito e nem olhe para o meu café gelado.”',
+                penalidade: 'Penalidade: Perda da autorização de sair do Nível -2 sem escolta por 7 dias.'
+            },
+            'Onyx': {
+                nome: 'Tenente Onyx',
+                minMin: 10, maxMin: 20,
+                quote: '“Se você for lento, o esquadrão inteiro agradece a janta grátis.”',
+                penalidade: 'Penalidade: Pagar o almoço de todo o Esquadrão de Emboscada.'
+            },
+            'Lux': {
+                nome: 'Tenente Lux',
+                minMin: 15, maxMin: 25,
+                quote: '“Silêncio absoluto. Erros ruidosos acabam no Nível -5.”',
+                penalidade: 'Penalidade: Revisão disciplinar direta com a D.P.D.'
+            },
+            'Aurelian': {
+                nome: 'Vigilante Aurelian',
+                minMin: 20, maxMin: 35,
+                quote: '“Inspeção não é velocidade, é perfeição. Cheque cada fechadura.”',
+                penalidade: 'Penalidade: Turno dobrado de vigilância no Setor de Confinamento (Nível -4).'
+            },
+            'Mikaboshi': {
+                nome: 'Capitão Mikaboshi (Sapphire)',
+                minMin: 30, maxMin: 45,
+                quote: '“Um agente bem preparado antecipa a falha antes de sair do briefing.”',
+                penalidade: 'Penalidade: Refazer o treinamento tático completo na D.T.D.'
+            }
+        };
+
+        function getSupervisorConfig(nomeTexto) {
+            const texto = String(nomeTexto || '').toLowerCase();
+            for (const chave of Object.keys(SUPERVISORES)) {
+                if (texto.includes(chave.toLowerCase())) {
+                    return SUPERVISORES[chave];
+                }
+            }
+            const lista = Object.values(SUPERVISORES);
+            return lista[0];
+        }
+
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function formatTime(ms) {
+            const totalSec = Math.max(0, Math.ceil(ms / 1000));
+            const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+            const s = String(totalSec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // Variáveis combinatórias fiéis ao universo E.H.C.
+        const VARS = {
+            coresEtiqueta: ['Cinza', 'Vermelha', 'Preta', 'Azul', 'Roxa', 'Laranja', 'Verde', 'Marrom', 'Amarela'],
+            coresBaixoRisco: ['Marrom', 'Amarela'],
+            coresAltoRisco: ['Verde', 'Cinza', 'Vermelha', 'Preta', 'Roxa', 'Azul', 'Laranja'],
+            oficiaisCampo: ['Mikaboshi (Sapphire)', 'Nanook (Cloud)', 'Lux', 'Onyx', 'Aurelian'],
+            supervisoresAleatorios: [
+                'Sub-tenente Nanook (Amber-07)',
+                'Capitão Mikaboshi (Sapphire)',
+                'Tenente Lux',
+                'Tenente Onyx',
+                'Vigilante Aurelian'
+            ],
+            cientistas: ['Vivisect', 'Carrion', 'Moth', 'Cientista-Médico'],
+            cargueiros: ['Phaeton', 'Tank', 'Ogre'],
+            todosAgentes: ['Mikaboshi', 'Nanook', 'Lux', 'Onyx', 'Phaeton', 'Aurelian', 'Vivisect', 'Carrion', 'Moth', 'Ashford', 'Cientista-Médico', 'Tank', 'Ogre'],
+            setoresN2: ['Alojamento Ala A', 'Alojamento Ala B', 'Refeitório Sul', 'Depósito de Limpeza -2', 'Corredor de Ventilação -2', 'Posto de Café da Supervisão'],
+            setoresN1: ['Portão Principal', 'Garagem de Blindados', 'Doca de Carga 03', 'Pátio de Manutenção', 'Área de Inspeção de Entrada', 'Rampa de Acesso -1'],
+            setoresN4N5: ['Nível -4 (O Porão)', 'Nível -4 (Ala de Quarentena)', 'Nível -5 (Sala de Processamento)', 'Nível -5 (Laboratório de Bioengenharia)', 'Nível -5 (Setor de Testes de Estresse)'],
+            equipamentos: ['rifles de contenção', 'eletrodos de choque', 'coleiras de bloqueio', 'trajes térmicos', 'luvas táticas de couro', 'rádios criptografados', 'kits de primeiros socorros', 'algemas de liga pesada', 'visores noturnos'],
+            bebidasItens: ['café gelado', 'ração tática lacrada', 'ampolas de soro fisiológico', 'toalhas térmicas', 'baterias de reserva', 'pastas de briefing'],
+            prazos: ['em menos de 10 minutos', 'antes da troca de turno', 'sem atrasar um único segundo', 'em menos de 20 minutos', 'antes do próximo alarme de ronda'],
+            restricoes: [
+                'Não faça contato visual.',
+                'Não use seu nome real no rádio.',
+                'Não tente conversar durante o trajeto.',
+                'Se arranhar o equipamento, paga do próprio salário.',
+                'Reporte qualquer som ou odor estranho imediatamente.',
+                'Mantenha a trava de segurança ativada o tempo todo.',
+                'Não faça perguntas sobre o conteúdo.',
+                'Não beba nem consuma nada do suprimento.',
+                'Proibido interferir ou demonstrar hesitação.'
+            ],
+            incidentes: ['falha de trava em cela', 'vazamento de sedativo', 'queda breve de energia', 'etiqueta ilegível', 'dano leve em veículo', 'tentativa de mordida', 'atraso na doca']
+        };
+
+        // 4 Categorias com 11 moldes dinâmicos cada (44 templates = milhares de combinações)
+        const CATEGORIES = [
+            {
+                id: 'basicas',
+                label: 'TAREFAS BÁSICAS (Nível -2 / Alojamento e Refeitório)',
+                templates: [
+                    { id: 'b01', title: 'Revisão de Etiquetas', build: v => `Memorize a diferença entre a etiqueta ${v.pick(VARS.coresEtiqueta)} e a etiqueta ${v.pickOther(VARS.coresEtiqueta)} da Classe C. Um erro no exame oral manda você para a faxina do Nível -4.` },
+                    { id: 'b02', title: 'Treinamento de Rádio', build: v => `Realize 3 chamadas de teste com o setor ${v.pick(VARS.setoresN2)} usando apenas o seu Callsign. ${v.pick(VARS.restricoes)}` },
+                    { id: 'b03', title: 'Limpeza de Equipamento', build: v => `Higienize e inspecione os ${v.pick(VARS.equipamentos)} dos Caçadores Sêniores ${v.pick(VARS.prazos)}. ${v.pick(VARS.restricoes)}` },
+                    { id: 'b04', title: 'Rotina de Abastecimento', build: v => `Reabasteça o estoque de ${v.pick(VARS.bebidasItens)} no setor de ${v.pick(VARS.oficiaisCampo)} (${v.pick(VARS.setoresN2)}). ${v.pick(VARS.restricoes)}` },
+                    { id: 'b05', title: 'Patrulha Interna', build: v => `Faça uma ronda silenciosa entre ${v.pick(VARS.setoresN2)} e a escada de acesso ao Nível -3. ${v.pick(VARS.restricoes)}` },
+                    { id: 'b06', title: 'Organização de Armário Tático', build: v => `Separe os ${v.pick(VARS.equipamentos)} danificados dos operacionais e deixe a lista na mesa de ${v.pick(VARS.oficiaisCampo)}.` },
+                    { id: 'b07', title: 'Checagem de Portas e Trancas', build: v => `Verifique o travamento manual das portas de ${v.pick(VARS.setoresN2)} ${v.pick(VARS.prazos)}. Reporte qualquer falha à D.S.I.V.` },
+                    { id: 'b08', title: 'Entrega de Suprimentos', build: v => `Leve uma caixa de ${v.pick(VARS.bebidasItens)} até ${v.pick(VARS.setoresN2)} sem deixá-la fora de vista. ${v.pick(VARS.restricoes)}` },
+                    { id: 'b09', title: 'Leitura de Protocolo Disciplinar', build: v => `Leia e assine o protocolo de conduta sobre híbridos com etiqueta ${v.pick(VARS.coresEtiqueta)} exigido por ${v.pick(VARS.oficiaisCampo)}.` },
+                    { id: 'b10', title: 'Descontaminação de Bancada', build: v => `Desinfete as mesas de apoio em ${v.pick(VARS.setoresN2)} após a manutenção de ${v.pick(VARS.equipamentos)}. ${v.pick(VARS.restricoes)}` },
+                    { id: 'b11', title: 'Conferência de Crachás', build: v => `Acompanhe a troca de turno em ${v.pick(VARS.setoresN2)} anotando quem entrou com ${v.pick(VARS.equipamentos)} sem autorização.` }
+                ]
+            },
+            {
+                id: 'campo',
+                label: 'TAREFAS DE CAMPO (Nível -1 / Portão e Garagem)',
+                templates: [
+                    { id: 'c01', title: 'Acompanhamento de Cargueiro', build: v => `Acompanhe ${v.pick(VARS.cargueiros)} em uma entrega saindo de ${v.pick(VARS.setoresN1)}. ${v.pick(VARS.restricoes)}` },
+                    { id: 'c02', title: 'Simulação de Emboscada', build: v => `Participe de uma simulação de emboscada com a equipe de ${v.pick(['Onyx', 'Lux', 'Nanook'])} perto de ${v.pick(VARS.setoresN1)}. Se for pego, paga a ração extra do esquadrão.` },
+                    { id: 'c03', title: 'Transporte de Baixo Risco', build: v => `Transporte um Classe C com etiqueta ${v.pick(VARS.coresBaixoRisco)} de ${v.pick(VARS.setoresN1)} até o elevador de carga do Nível -4. ${v.pick(VARS.restricoes)}` },
+                    { id: 'c04', title: 'Inspeção de Veículo Blindado', build: v => `Confira pneus, travas internas e estoque de ${v.pick(VARS.equipamentos)} de um blindado estacionado em ${v.pick(VARS.setoresN1)} ${v.pick(VARS.prazos)}.` },
+                    { id: 'c05', title: 'Apoio de Carga Pesada', build: v => `Auxilie a D.L.T. a carregar caixas de ${v.pick(VARS.bebidasItens)} sob supervisão de ${v.pick(VARS.cargueiros)}. ${v.pick(VARS.restricoes)}` },
+                    { id: 'c06', title: 'Escolta de Perímetro Externo', build: v => `Mantenha vigília no lado interno de ${v.pick(VARS.setoresN1)} durante a chegada de um comboio de ${v.pick(VARS.oficiaisCampo)}.` },
+                    { id: 'c07', title: 'Teste de Imobilização', build: v => `Demonstre amarração tática usando ${v.pick(VARS.equipamentos)} diante de ${v.pick(VARS.oficiaisCampo)} em ${v.pick(VARS.setoresN1)}.` },
+                    { id: 'c08', title: 'Conferência de Jaula Móvel', build: v => `Teste as fechaduras elétricas de uma gaiola de transporte reservada para um Classe C etiqueta ${v.pick(VARS.coresEtiqueta)}.` },
+                    { id: 'c09', title: 'Apoio de Extração Rápida', build: v => `Posicione ${v.pick(VARS.equipamentos)} e kits médicos em ${v.pick(VARS.setoresN1)} ${v.pick(VARS.prazos)} para o retorno de uma equipe.` },
+                    { id: 'c10', title: 'Rastreamento de Entrada', build: v => `Registre a placa, o horário e a carga de cada veículo que cruzar ${v.pick(VARS.setoresN1)} até o fim do turno.` },
+                    { id: 'c11', title: 'Higienização de Doca', build: v => `Lave e descontamine ${v.pick(VARS.setoresN1)} após o transporte realizado por ${v.pick(VARS.cargueiros)}. ${v.pick(VARS.restricoes)}` }
+                ]
+            },
+            {
+                id: 'avancadas',
+                label: 'TAREFAS AVANÇADAS / ALTO RISCO (Nível -4 e Nível -5)',
+                templates: [
+                    { id: 'a01', title: 'Transporte de Alto Risco', build: v => `Escolta de um híbrido Classe C etiqueta ${v.pick(VARS.coresAltoRisco)} do Nível -4 para ${v.pick(VARS.setoresN4N5)}. ${v.pick(VARS.restricoes)}` },
+                    { id: 'a02', title: 'Observação de Teste', build: v => `Assista a um procedimento conduzido por ${v.pick(VARS.cientistas)} em ${v.pick(VARS.setoresN4N5)} com etiqueta ${v.pick(VARS.coresAltoRisco)}. Anote tudo. Não interfira.` },
+                    { id: 'a03', title: 'Entrega Selada ao Nível -5', build: v => `Entregue um malote lacrado de ${v.pick(VARS.bebidasItens)} diretamente a ${v.pick(VARS.cientistas)} em ${v.pick(VARS.setoresN4N5)} ${v.pick(VARS.prazos)}.` },
+                    { id: 'a04', title: 'Suporte de Contenção Rápida', build: v => `Fique de prontidão com ${v.pick(VARS.equipamentos)} na porta de ${v.pick(VARS.setoresN4N5)} enquanto ${v.pick(VARS.oficiaisCampo)} abre a cela.` },
+                    { id: 'a05', title: 'Coleta de Amostra Secundária', build: v => `Acompanhe o ${v.pick(['Cientista-Médico', 'Vivisect', 'Moth'])} para segurar o recipiente durante a coleta de um Classe C etiqueta ${v.pick(VARS.coresEtiqueta)}.` },
+                    { id: 'a06', title: 'Ronda de Confinamento Crítico', build: v => `Verifique o selo externo das celas em ${v.pick(VARS.setoresN4N5)} acompanhado de Aurelian (D.S.I.V.). ${v.pick(VARS.restricoes)}` },
+                    { id: 'a07', title: 'Substituição de Coleira de Bloqueio', build: v => `Auxilie a troca de ${v.pick(VARS.equipamentos)} em um sujeito sedado de etiqueta ${v.pick(VARS.coresAltoRisco)} sob ordens de ${v.pick(VARS.oficiaisCampo)}.` },
+                    { id: 'a08', title: 'Vigilância de Pós-Procedimento', build: v => `Monitore pelo vidro de segurança um Classe C etiqueta ${v.pick(VARS.coresEtiqueta)} em ${v.pick(VARS.setoresN4N5)} e registre qualquer alteração.` },
+                    { id: 'a09', title: 'Limpeza de Sala de Contenção', build: v => `Descarte os resíduos selados após um incidente de ${v.pick(VARS.incidentes)} em ${v.pick(VARS.setoresN4N5)}. ${v.pick(VARS.restricoes)}` },
+                    { id: 'a10', title: 'Escolta de Reavaliação', build: v => `Conduza um sujeito de etiqueta Amarela prestes a completar 18 anos até a sala do Senhor Ashford. ${v.pick(VARS.restricoes)}` },
+                    { id: 'a11', title: 'Apoio de Emergência em Campo Interno', build: v => `Reaja a uma simulação de ${v.pick(VARS.incidentes)} em ${v.pick(VARS.setoresN4N5)} levando ${v.pick(VARS.equipamentos)} ${v.pick(VARS.prazos)}.` }
+                ]
+            },
+            {
+                id: 'adm',
+                label: 'TAREFAS ADMINISTRATIVAS (D.A.R.H.)',
+                templates: [
+                    { id: 'd01', title: 'Relatório de Incidente', build: v => `Redija um relatório detalhado sobre um registro de ${v.pick(VARS.incidentes)} envolvendo a equipe de ${v.pick(VARS.oficiaisCampo)}. Inclua horários e local exato.` },
+                    { id: 'd02', title: 'Atualização de Etiquetas', build: v => `Atualize no banco da D.A.R.H. a lista de híbridos com etiqueta ${v.pick(VARS.coresEtiqueta)}. Um dígito errado e você corrige pessoalmente com o Senhor Ashford no Nível -5.` },
+                    { id: 'd03', title: 'Triagem de Formulários de Abate', build: v => `Organize em ordem cronológica os formulários de etiqueta Cinza assinados por ${v.pick(['Carrion', 'Ashford', 'Vivisect'])} ${v.pick(VARS.prazos)}.` },
+                    { id: 'd04', title: 'Auditoria de Reavaliação (18 Anos)', build: v => `Verifique quais fichas com etiqueta Amarela completam 18 anos nesta quinzena e encaminhe o alerta para Ashford.` },
+                    { id: 'd05', title: 'Inventário de Equipamento', build: v => `Conte e registre todas as baixas de ${v.pick(VARS.equipamentos)} no setor de ${v.pick(VARS.setoresN2)}.` },
+                    { id: 'd06', title: 'Arquivo de Amostras Biológicas', build: v => `Catalogue os códigos de coleta enviados por ${v.pick(VARS.cientistas)} referentes à etiqueta ${v.pick(VARS.coresEtiqueta)}.` },
+                    { id: 'd07', title: 'Conferência de Escala de Turno', build: v => `Cruze a escala de rondas da D.S.I.V. com o registro de presença de ${v.pick(VARS.cargueiros)} em ${v.pick(VARS.setoresN1)}.` },
+                    { id: 'd08', title: 'Registro de Autorização Especial', build: v => `Preencha e archive a permissão de trânsito para acesso temporário a ${v.pick(VARS.setoresN4N5)} solicitada por ${v.pick(VARS.oficiaisCampo)}.` },
+                    { id: 'd09', title: 'Conferência de Estoque Crítico', build: v => `Atualize a planilha de reposição de ${v.pick(VARS.bebidasItens)} usada pelas equipes de campo e envie uma cópia à D.L.T.` },
+                    { id: 'd10', title: 'Revisão de Dossiê de Transferência', build: v => `Confira se os números de série dos transferidos para etiqueta ${v.pick(VARS.coresAltoRisco)} batem com o registro físico de Ashford.` },
+                    { id: 'd11', title: 'Fechamento de Ocorrências', build: v => `Digitalize os avisos de ${v.pick(VARS.incidentes)} do último turno e protocolize a cópia no arquivo da D.A.R.H.` }
+                ]
+            }
+        ];
+
+        // Utilitários de aleatoriedade
+        function makeVarHelper() {
+            let lastColor = null;
+            return {
+                pick(arr) {
+                    const item = arr[Math.floor(Math.random() * arr.length)];
+                    if (arr === VARS.coresEtiqueta) lastColor = item;
+                    return item;
+                },
+                pickOther(arr) {
+                    const filtered = arr.filter(x => x !== lastColor);
+                    return filtered[Math.floor(Math.random() * filtered.length)] || arr[0];
+                }
+            };
+        }
+
+        // Gera hash simples determinístico para anti-repetição
+        function hashString(str) {
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+            }
+            return (h >>> 0).toString(36).toUpperCase();
+        }
+
+        // Persistência de histórico
+        function getSeenHashes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+                return raw ? new Set(JSON.parse(raw)) : new Set();
+            } catch (e) {
+                return new Set();
+            }
+        }
+
+        function saveSeenHashes(seenSet) {
+            try {
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify([...seenSet]));
+            } catch (e) {}
+            document.getElementById('history-count').textContent = seenSet.size;
+        }
+
+        // Controle dos intervalos ativos do cronômetro
+        let timerIntervals = {};
+
+        function clearAllTimers() {
+            Object.values(timerIntervals).forEach(id => clearInterval(id));
+            timerIntervals = {};
+        }
+
+        // Estado atual da checklist
+        let state = {
+            docRef: '',
+            date: '',
+            recruta: '',
+            codinome: '',
+            supervisor: 'Sub-tenente Nanook (Amber-07)',
+            notes: '',
+            tasks: []
+        };
+
+        function generateUniqueTask(category, seenSet, usedInCurrent = new Set(), supCfg = null) {
+            const templates = category.templates;
+            const cfg = supCfg || getSupervisorConfig(state.supervisor);
+            let attempt = 0;
+            while (attempt < 80) {
+                const tpl = templates[Math.floor(Math.random() * templates.length)];
+                const desc = tpl.build(makeVarHelper());
+                const sig = `${category.id}:${tpl.id}:${desc}`;
+                const hash = `${category.id.toUpperCase().slice(0, 3)}-${hashString(sig)}`;
+                if (!seenSet.has(hash) && !usedInCurrent.has(hash)) {
+                    seenSet.add(hash);
+                    usedInCurrent.add(hash);
+                    return {
+                        uid: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+                        hash,
+                        categoryId: category.id,
+                        title: tpl.title,
+                        desc,
+                        minutos: randomInt(cfg.minMin, cfg.maxMin),
+                        endTime: null,
+                        checked: false,
+                        status: 'pendente'
+                    };
+                }
+                attempt++;
+            }
+            const tpl = templates[Math.floor(Math.random() * templates.length)];
+            const desc = tpl.build(makeVarHelper());
+            const hash = `${category.id.toUpperCase().slice(0, 3)}-${hashString(desc + Math.random())}`;
+            seenSet.add(hash);
+            return {
+                uid: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+                hash,
+                categoryId: category.id,
+                title: tpl.title,
+                desc,
+                minutos: randomInt(cfg.minMin, cfg.maxMin),
+                endTime: null,
+                checked: false,
+                status: 'pendente'
+            };
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(state));
+            } catch (e) {}
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.STATE);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && Array.isArray(parsed.tasks)) {
+                        state = parsed;
+                        return true;
+                    }
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        // Notificação Toast
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = `toast ${type === 'success' ? 'toast-success' : type === 'danger' ? 'toast-danger' : ''}`;
+            el.textContent = msg;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3200);
+        }
+
+        // Geração de checklist completa
+        function generateChecklist() {
+            const seenSet = getSeenHashes();
+            const usedNow = new Set();
+
+            const counts = {
+                basicas: Math.max(0, Math.min(10, parseInt(document.getElementById('count-basicas').value, 10) || 0)),
+                campo: Math.max(0, Math.min(10, parseInt(document.getElementById('count-campo').value, 10) || 0)),
+                avancadas: Math.max(0, Math.min(10, parseInt(document.getElementById('count-avancadas').value, 10) || 0)),
+                adm: Math.max(0, Math.min(10, parseInt(document.getElementById('count-adm').value, 10) || 0))
+            };
+
+            const totalRequested = counts.basicas + counts.campo + counts.avancadas + counts.adm;
+            if (totalRequested === 0) {
+                showToast('Selecione pelo menos 1 tarefa em alguma categoria.', 'danger');
+                return;
+            }
+
+            const recruta = document.getElementById('input-recruta').value.trim();
+            const codinome = document.getElementById('input-codinome').value.trim();
+            let supervisor = document.getElementById('select-supervisor').value;
+            if (supervisor === 'ALEATORIO') {
+                supervisor = VARS.supervisoresAleatorios[Math.floor(Math.random() * VARS.supervisoresAleatorios.length)];
+            }
+            const supCfg = getSupervisorConfig(supervisor);
+
+            const newTasks = [];
+            CATEGORIES.forEach(cat => {
+                const n = counts[cat.id];
+                for (let i = 0; i < n; i++) {
+                    newTasks.push(generateUniqueTask(cat, seenSet, usedNow, supCfg));
+                }
+            });
+
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('pt-BR');
+            const refCode = `DTD-CKL-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            state = {
+                docRef: refCode,
+                date: dateStr,
+                recruta,
+                codinome,
+                supervisor,
+                notes: document.getElementById('supervisor-notes').value || '',
+                tasks: newTasks
+            };
+
+            saveSeenHashes(seenSet);
+            saveState();
+            renderAll();
+            showToast(`Nova checklist gerada (${newTasks.length} tarefas inéditas).`, 'success');
+        }
+
+        // Re-sorteio individual
+        function rerollTask(uid) {
+            const idx = state.tasks.findIndex(t => t.uid === uid);
+            if (idx === -1) return;
+            const current = state.tasks[idx];
+            const cat = CATEGORIES.find(c => c.id === current.categoryId);
+            if (!cat) return;
+
+            const seenSet = getSeenHashes();
+            const usedNow = new Set(state.tasks.map(t => t.hash));
+            const supCfg = getSupervisorConfig(state.supervisor);
+            const replacement = generateUniqueTask(cat, seenSet, usedNow, supCfg);
+            state.tasks[idx] = replacement;
+
+            saveSeenHashes(seenSet);
+            saveState();
+            renderAll();
+            showToast('Tarefa substituída por uma combinação inédita.', 'success');
+        }
+
+        // Atualiza progresso
+        function updateProgress() {
+            const total = state.tasks.length;
+            const done = state.tasks.filter(t => t.status === 'concluida').length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            document.getElementById('progress-text').textContent = `${done} de ${total} tarefas concluídas (${pct}%)`;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+        }
+
+        // Inicia/Retoma a contagem regressiva de uma tarefa
+        function startTaskCountdown(task, dispEl, btnEl, cardEl, selectEl) {
+            if (timerIntervals[task.uid]) clearInterval(timerIntervals[task.uid]);
+
+            const tick = () => {
+                if (task.status === 'concluida') {
+                    clearInterval(timerIntervals[task.uid]);
+                    delete timerIntervals[task.uid];
+                    dispEl.classList.remove('timer-warning');
+                    btnEl.textContent = '✔ OK';
+                    return;
+                }
+
+                const left = (task.endTime || 0) - Date.now();
+                if (left <= 0) {
+                    clearInterval(timerIntervals[task.uid]);
+                    delete timerIntervals[task.uid];
+                    task.endTime = null;
+                    task.status = 'falhada';
+                    task.checked = false;
+                    saveState();
+                    dispEl.textContent = '00:00';
+                    dispEl.classList.add('timer-warning');
+                    btnEl.textContent = 'FALHADA';
+                    cardEl.className = 'task-card is-falhada';
+                    selectEl.value = 'falhada';
+                    selectEl.className = 'status-select st-falhada';
+                    updateProgress();
+                    showToast(`Tempo esgotado em "${task.title}"! Status alterado para FALHADA.`, 'danger');
+                    return;
+                }
+
+                dispEl.textContent = formatTime(left);
+                if (left <= 120000) dispEl.classList.add('timer-warning');
+                else dispEl.classList.remove('timer-warning');
+                btnEl.textContent = '⏳ Correndo';
+            };
+
+            tick();
+            timerIntervals[task.uid] = setInterval(tick, 1000);
+        }
+
+        // Renderiza toda a interface da checklist
+        function renderAll() {
+            clearAllTimers();
+
+            const supCfg = getSupervisorConfig(state.supervisor);
+
+            document.getElementById('doc-ref-display').textContent = `DOC-REF: ${state.docRef || 'DTD-CKL-0000'}`;
+            const recrutaLabel = state.recruta
+                ? (state.codinome ? `${state.recruta} (${state.codinome})` : state.recruta)
+                : (state.codinome ? `Recruta (${state.codinome})` : '— Não especificado —');
+            document.getElementById('meta-recruta').textContent = recrutaLabel;
+            document.getElementById('meta-supervisor').textContent = state.supervisor || '—';
+            document.getElementById('meta-data').textContent = state.date || '—';
+            document.getElementById('supervisor-notes').value = state.notes || '';
+
+            // Banner dinâmico do supervisor
+            document.getElementById('supervisor-quote').innerHTML = `${supCfg.quote} — <strong>${supCfg.nome}</strong>`;
+            document.getElementById('supervisor-penalty').textContent = `⚠ ${supCfg.penalidade} | Faixa de prazo: ${supCfg.minMin}–${supCfg.maxMin} min`;
+
+            const container = document.getElementById('tasks-container');
+            container.innerHTML = '';
+
+            let globalNum = 1;
+            CATEGORIES.forEach(cat => {
+                const catTasks = state.tasks.filter(t => t.categoryId === cat.id);
+                if (catTasks.length === 0) return;
+
+                const block = document.createElement('div');
+                block.className = 'category-block';
+
+                const header = document.createElement('div');
+                header.className = 'category-header';
+                header.innerHTML = `<span>${cat.label}</span><span>${catTasks.length} ${catTasks.length === 1 ? 'ITEM' : 'ITENS'}</span>`;
+                block.appendChild(header);
+
+                const list = document.createElement('div');
+                list.className = 'category-list';
+
+                catTasks.forEach(task => {
+                    if (!task.minutos) task.minutos = randomInt(supCfg.minMin, supCfg.maxMin);
+
+                    const card = document.createElement('div');
+                    card.className = `task-card is-${task.status}`;
+
+                    // Checkbox
+                    const checkWrap = document.createElement('div');
+                    checkWrap.className = 'task-check-wrap';
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.className = 'task-checkbox';
+                    checkbox.checked = task.checked || task.status === 'concluida';
+                    checkbox.addEventListener('change', () => {
+                        task.checked = checkbox.checked;
+                        task.status = checkbox.checked ? 'concluida' : 'pendente';
+                        if (checkbox.checked) task.endTime = null;
+                        saveState();
+                        renderAll();
+                    });
+                    checkWrap.appendChild(checkbox);
+
+                    // Controles de Status (precisa ser criado antes do timer para atualização imediata)
+                    const controls = document.createElement('div');
+                    controls.className = 'task-controls';
+
+                    const select = document.createElement('select');
+                    select.className = `status-select st-${task.status}`;
+                    select.innerHTML = `
+                        <option value="pendente" ${task.status === 'pendente' ? 'selected' : ''}>Pendente</option>
+                        <option value="concluida" ${task.status === 'concluida' ? 'selected' : ''}>Concluída</option>
+                        <option value="falhada" ${task.status === 'falhada' ? 'selected' : ''}>Falhada</option>
+                    `;
+                    select.addEventListener('change', () => {
+                        task.status = select.value;
+                        task.checked = select.value === 'concluida';
+                        if (task.status !== 'pendente') task.endTime = null;
+                        saveState();
+                        renderAll();
+                    });
+
+                    const rerollBtn = document.createElement('button');
+                    rerollBtn.type = 'button';
+                    rerollBtn.className = 'btn btn-secondary btn-sm no-print';
+                    rerollBtn.title = 'Re-sortear apenas esta tarefa sem repetir';
+                    rerollBtn.textContent = '↻ Re-sortear';
+                    rerollBtn.addEventListener('click', () => rerollTask(task.uid));
+
+                    controls.appendChild(select);
+                    controls.appendChild(rerollBtn);
+
+                    // Corpo + Cronômetro
+                    const body = document.createElement('div');
+                    body.className = 'task-body';
+
+                    const titleEl = document.createElement('div');
+                    titleEl.className = 'task-title';
+                    titleEl.textContent = `${globalNum++}. ${task.title}`;
+
+                    const descEl = document.createElement('div');
+                    descEl.className = 'task-desc';
+                    descEl.textContent = task.desc;
+
+                    const metaRow = document.createElement('div');
+                    metaRow.className = 'task-meta-row';
+
+                    const metaId = document.createElement('div');
+                    metaId.className = 'task-meta';
+                    metaId.textContent = `ID ÚNICO: ${task.hash}`;
+
+                    // Cronômetro
+                    const timerWrap = document.createElement('div');
+                    timerWrap.className = 'timer-controls';
+
+                    const dispEl = document.createElement('span');
+                    dispEl.className = 'timer-display';
+                    dispEl.textContent = `${String(task.minutos).padStart(2, '0')}:00`;
+
+                    const btnStart = document.createElement('button');
+                    btnStart.type = 'button';
+                    btnStart.className = 'btn-timer';
+                    btnStart.textContent = task.status === 'concluida' ? '✔ OK' : (task.status === 'falhada' ? 'FALHADA' : '▶ Iniciar');
+
+                    const btnReset = document.createElement('button');
+                    btnReset.type = 'button';
+                    btnReset.className = 'btn-timer';
+                    btnReset.title = 'Reiniciar cronômetro';
+                    btnReset.textContent = '↺';
+
+                    btnStart.addEventListener('click', () => {
+                        if (task.status === 'concluida') return;
+                        task.status = 'pendente';
+                        task.checked = false;
+                        task.endTime = Date.now() + task.minutos * 60 * 1000;
+                        saveState();
+                        card.className = 'task-card is-pendente';
+                        select.value = 'pendente';
+                        select.className = 'status-select st-pendente';
+                        checkbox.checked = false;
+                        startTaskCountdown(task, dispEl, btnStart, card, select);
+                        updateProgress();
+                    });
+
+                    btnReset.addEventListener('click', () => {
+                        if (timerIntervals[task.uid]) {
+                            clearInterval(timerIntervals[task.uid]);
+                            delete timerIntervals[task.uid];
+                        }
+                        task.endTime = null;
+                        if (task.status === 'falhada') {
+                            task.status = 'pendente';
+                            card.className = 'task-card is-pendente';
+                            select.value = 'pendente';
+                            select.className = 'status-select st-pendente';
+                        }
+                        saveState();
+                        dispEl.classList.remove('timer-warning');
+                        dispEl.textContent = `${String(task.minutos).padStart(2, '0')}:00`;
+                        btnStart.textContent = task.status === 'concluida' ? '✔ OK' : '▶ Iniciar';
+                        updateProgress();
+                    });
+
+                    timerWrap.appendChild(dispEl);
+                    timerWrap.appendChild(btnStart);
+                    timerWrap.appendChild(btnReset);
+
+                    metaRow.appendChild(metaId);
+                    metaRow.appendChild(timerWrap);
+
+                    body.appendChild(titleEl);
+                    body.appendChild(descEl);
+                    body.appendChild(metaRow);
+
+                    card.appendChild(checkWrap);
+                    card.appendChild(body);
+                    card.appendChild(controls);
+                    list.appendChild(card);
+
+                    // Retoma cronômetro se estava rodando antes de recarregar a página
+                    if (task.endTime && task.status === 'pendente') {
+                        startTaskCountdown(task, dispEl, btnStart, card, select);
+                    }
+                });
+
+                block.appendChild(list);
+                container.appendChild(block);
+            });
+
+            updateProgress();
+        }
+
+        // Exportar em Markdown para Discord / RP
+        function copyMarkdown() {
+            const supCfg = getSupervisorConfig(state.supervisor);
+            const recrutaLabel = state.recruta
+                ? (state.codinome ? `${state.recruta} (${state.codinome})` : state.recruta)
+                : (state.codinome ? `Recruta (${state.codinome})` : 'Não especificado');
+
+            const statusLabel = {
+                pendente: 'Pendente',
+                concluida: 'CONCLUÍDA',
+                falhada: '**FALHADA**'
+            };
+
+            let md = `### 📋 CHECKLIST DO CAÇADOR NOVATO (E.H.C — D.T.D.)\n`;
+            md += `**DOC-REF:** \`${state.docRef}\` | **Data:** ${state.date}\n`;
+            md += `**Recruta:** ${recrutaLabel}\n`;
+            md += `**Patente Atual:** Caçador Novato\n`;
+            md += `**Supervisor Designado:** ${state.supervisor}\n\n`;
+            md += `> *${supCfg.quote}*\n`;
+            md += `> *⚠ ${supCfg.penalidade}*\n\n`;
+
+            let num = 1;
+            CATEGORIES.forEach(cat => {
+                const catTasks = state.tasks.filter(t => t.categoryId === cat.id);
+                if (!catTasks.length) return;
+                md += `#### ✅ ${cat.label}\n`;
+                md += `| Tarefa | Descrição | Prazo | Status |\n`;
+                md += `| :--- | :--- | :--- | :--- |\n`;
+                catTasks.forEach(t => {
+                    const box = t.status === 'concluida' ? '[x]' : '[ ]';
+                    md += `| **${box} ${num++}. ${t.title}** | ${t.desc} | ${t.minutos || 15} min | ${statusLabel[t.status]} |\n`;
+                });
+                md += `\n`;
+            });
+
+            if (state.notes && state.notes.trim()) {
+                md += `**📝 Observações do Supervisor:**\n> ${state.notes.trim().replace(/\n/g, '\n> ')}\n`;
+            }
+
+            const ta = document.createElement('textarea');
+            ta.value = md;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copiado em Markdown! Pronto para colar no Discord/RP.', 'success');
+            } catch (e) {
+                showToast('Não foi possível copiar automaticamente.', 'danger');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            const seenSet = getSeenHashes();
+            document.getElementById('history-count').textContent = seenSet.size;
+
+            const hasState = loadState();
+            if (hasState) {
+                document.getElementById('input-recruta').value = state.recruta || '';
+                document.getElementById('input-codinome').value = state.codinome || '';
+                document.getElementById('supervisor-notes').value = state.notes || '';
+                const selectSup = document.getElementById('select-supervisor');
+                if ([...selectSup.options].some(o => o.value === state.supervisor)) {
+                    selectSup.value = state.supervisor;
+                }
+                renderAll();
+            } else {
+                generateChecklist();
+            }
+
+            // Eventos principais
+            document.getElementById('btn-generate').addEventListener('click', generateChecklist);
+            document.getElementById('btn-copy-md').addEventListener('click', copyMarkdown);
+            document.getElementById('btn-print').addEventListener('click', () => window.print());
+
+            // Atualiza banner e prazos se trocar de supervisor no menu
+            document.getElementById('select-supervisor').addEventListener('change', e => {
+                let novoSup = e.target.value;
+                if (novoSup === 'ALEATORIO') {
+                    novoSup = VARS.supervisoresAleatorios[Math.floor(Math.random() * VARS.supervisoresAleatorios.length)];
+                }
+                state.supervisor = novoSup;
+                const supCfg = getSupervisorConfig(novoSup);
+                state.tasks.forEach(t => {
+                    if (t.status === 'pendente' && !t.endTime) {
+                        t.minutos = randomInt(supCfg.minMin, supCfg.maxMin);
+                    }
+                });
+                saveState();
+                renderAll();
+            });
+
+            // Sincroniza campos editáveis em tempo real
+            document.getElementById('input-recruta').addEventListener('input', e => {
+                state.recruta = e.target.value;
+                saveState();
+                renderAll();
+            });
+            document.getElementById('input-codinome').addEventListener('input', e => {
+                state.codinome = e.target.value;
+                saveState();
+                renderAll();
+            });
+            document.getElementById('supervisor-notes').addEventListener('input', e => {
+                state.notes = e.target.value;
+                saveState();
+            });
+
+            // Modal de confirmação para zerar histórico
+            const modal = document.getElementById('confirm-modal');
+            document.getElementById('btn-reset-history').addEventListener('click', () => modal.classList.add('open'));
+            document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.remove('open'));
+            document.getElementById('modal-confirm').addEventListener('click', () => {
+                localStorage.removeItem(STORAGE_KEYS.HISTORY);
+                document.getElementById('history-count').textContent = '0';
+                modal.classList.remove('open');
+                showToast('Histórico anti-repetição zerado com sucesso.', 'danger');
+            });
+        });
+    </script>
+</body>
+</html>
